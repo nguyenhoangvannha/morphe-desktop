@@ -16,7 +16,7 @@
     <string name="trust">Tin cậy</string>
     <string name="delete">Xoá</string>
     <string name="disabled_while_patching">Vô hiệu hóa trong khi vá</string>
-    <string name="drop_apk_here">Thả tệp APK vào đây</string>
+    <string name="drop_apk_here">Thả (các) APK vào đây</string>
     <string name="release_to_drop">Nhả chuột để thả tệp</string>
     <string name="click_to_browse">hoặc bấm để duyệt tệp</string>
     <string name="error_could_not_load_patches">Không thể tải bất kỳ bản vá nào</string>
@@ -33,6 +33,10 @@
     <string name="device_default">thiết bị</string>
     <string name="unknown">Không xác định</string>
     <string name="installing">Đang cài đặt…</string>
+    <string name="installed">Đã cài đặt</string>
+    <string name="patched">Đã vá</string>
+    <string name="root_mount">Gắn kết bằng root</string>
+    <string name="change_apk">Thay đổi APK</string>
     <string name="folder">Thư mục</string>
     <string name="customize">Tùy chỉnh</string>
     <string name="customize_card_description">Tùy chỉnh thẻ</string>
@@ -188,7 +192,6 @@
     <string name="home_apk_info_size_label">Kích thước</string>
     <string name="home_apk_info_value_api">API %1$d</string>
     <string name="home_apk_info_from_label">Từ</string>
-    <string name="home_stage_change_apk">Đổi APK</string>
     <string name="home_stage_continue">Tiếp</string>
     <string name="home_stage_patch">Vá</string>
     <string name="home_stage_analyzing_title">Đang phân tích</string>
@@ -198,7 +201,8 @@
     <string name="home_dialog_uninstall_button">Gỡ</string>
     <string name="home_dialog_continue_anyway">Vẫn tiếp tục</string>
     <string name="home_dialog_forget_title">Quên %1$s?</string>
-    <string name="home_dialog_forget_message">Thao tác này xóa %1$s khỏi lịch sử ứng dụng đã vá của bạn. Nó không đụng đến bất kỳ tệp nào - vá lại ứng dụng sẽ thêm nó trở lại</string>
+    <string name="home_dialog_forget_message">Thao tác này sẽ xóa %1$s khỏi lịch sử ứng dụng đã vá của bạn. Tệp APK đã vá vẫn còn trên ổ đĩa, việc vá lại ứng dụng sẽ thêm nó trở lại</string>
+    <string name="home_dialog_also_delete_original">Đồng thời xóa tệp APK gốc được lưu giữ</string>
     <string name="home_dialog_uninstall_title">Gỡ cài đặt %1$s?</string>
     <string name="home_dialog_uninstall_message">Thao tác này xóa %1$s khỏi thiết bị đã kết nối. APK đã vá trên đĩa và lịch sử của bạn vẫn được giữ trừ khi bạn chọn khác bên dưới</string>
     <string name="home_dialog_uninstall_also_forget">Cũng xóa khỏi Ứng dụng của bạn</string>
@@ -221,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Tải thất bại</string>
     <string name="home_list_no_supported_apps">Không có ứng dụng được hỗ trợ</string>
-    <string name="home_list_no_apps_match">Không có ứng dụng nào khớp \"%1$s\"</string>
+    <string name="home_list_no_apps_match">Không có ứng dụng nào khớp "%1$s"</string>
     <string name="home_sort_recommended">Khuyên dùng</string>
     <string name="home_sort_recommended_desc">Ứng dụng đã vá trước, rồi đến ứng dụng đã cài, sau đó theo tên</string>
     <string name="home_sort_name_asc">Tên (A đến Z)</string>
@@ -233,7 +237,6 @@
     <string name="home_sort_recently_patched">Vá gần đây</string>
     <string name="home_sort_recently_patched_desc">Ứng dụng được vá gần đây nhất trước</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_your_apps_status_patched">Đã vá</string>
     <string name="home_filter_all_apps">Tất cả ứng dụng</string>
     <string name="home_filter_your_apps">Ứng dụng của bạn</string>
     <string name="home_banner_view">Xem</string>
@@ -290,7 +293,7 @@
     <string name="home_date_days_ago">%1$d ngày trước</string>
     <string name="home_your_apps_empty_title">Chưa có ứng dụng nào được vá</string>
     <string name="home_your_apps_empty_subtitle">Vá một ứng dụng và nó sẽ hiển thị ở đây</string>
-    <string name="home_your_apps_no_matches_subtitle">Không có gì khớp \"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">Không có gì khớp "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Lỗi</string>
     <string name="patches_title_select_bundle_version">Chọn phiên bản gói</string>
@@ -372,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Gói bản vá</string>
     <string name="patch_selection_run_info_no_bundles">Không có gói nào được phân giải</string>
     <string name="patch_selection_run_info_dev_group">Tùy chọn nhà phát triển</string>
-    <string name="patch_selection_run_info_bytecode_mode">Chế độ Bytecode: %1$s</string>
     <string name="patch_selection_run_info_validate">Xác thực dấu vân tay: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Xác minh Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Phổ quát</string>
@@ -430,7 +432,6 @@
     <string name="result_adb_updating_on_device">Đang cập nhật trên %1$s…</string>
     <string name="result_adb_update_successful">Cập nhật thành công!</string>
     <string name="result_adb_install_successful">Cài đặt thành công!</string>
-    <string name="result_adb_badge_root_mount">Gắn kết bằng root</string>
     <string name="result_adb_mount_button">Gắn kết trên %1$s</string>
     <string name="result_adb_mounting_on_device">Đang gắn kết trên %1$s…</string>
     <string name="result_adb_mount_successful">Gắn kết thành công!</string>
@@ -461,6 +462,83 @@
     <string name="result_cleanup_freed">Đã xóa %1$s</string>
     <string name="result_adb_disabled_title">ADB đang tắt. Cài đặt lên thiết bị bị vô hiệu hóa</string>
     <string name="result_adb_disabled_subtitle">Bật ADB trong Cài đặt để đẩy trực tiếp APK đã vá</string>
+    <!-- Batch Patching -->
+    <string name="batch_patch_title">Vá hàng loạt</string>
+    <string name="batch_patch_preparing">Đang chuẩn bị hàng đợi hàng loạt…</string>
+    <string name="batch_patch_inspecting_apks">Đang kiểm tra các APK (%1$d trên %2$d)…</string>
+    <string name="batch_patch_preparing_next">Đang chuẩn bị ứng dụng tiếp theo…</string>
+    <string name="batch_patch_subtitle_running">Đang vá %1$d trên %2$d · %3$s</string>
+    <string name="batch_patch_subtitle_finished">%1$d đã vá · %2$d thất bại · %3$d đã bỏ qua</string>
+    <string name="batch_patch_subtitle_stopped">Đã dừng · %1$d đã vá · %2$d thất bại</string>
+    <string name="batch_patch_policy_install_title">Cài đặt khi hoàn tất</string>
+    <string name="batch_patch_policy_install_desc">Tự động cài đặt các ứng dụng đã vá lên thiết bị ADB được chọn sau khi quá trình vá hoàn tất</string>
+    <string name="batch_patch_policy_mount_title">Mount khi hoàn tất</string>
+    <string name="batch_patch_policy_mount_desc">Tự động root-mount các ứng dụng đã vá lên thiết bị ADB được chọn sau khi quá trình vá hoàn tất</string>
+    <string name="batch_patch_policy_mixed_title">Cài đặt &amp; mount khi hoàn tất</string>
+    <string name="batch_patch_policy_mixed_desc">Tự động cài đặt hoặc root-mount các ứng dụng đã vá lên thiết bị ADB được chọn sau khi quá trình vá hoàn tất</string>
+    <string name="batch_patch_policy_target_device">Thiết bị đích: %1$s</string>
+    <string name="batch_patch_multi_source_warning_title">Kết hợp nhiều nguồn vá</string>
+    <string name="batch_patch_multi_source_warning">Một số ứng dụng trong hàng đợi kết hợp các bản vá từ nhiều nguồn đã bật. Hãy xem lại lựa chọn của từng ứng dụng nếu xảy ra xung đột không mong muốn</string>
+    <string name="batch_patch_summary_saved_hint">Các APK đã vá được lưu vào thư mục đầu ra của bạn và sẵn sàng để cài đặt</string>
+    <string name="batch_patch_action_start">Bắt đầu hàng loạt (%1$d)</string>
+    <string name="batch_patch_action_add_apks">Thêm APK</string>
+    <string name="batch_patch_action_done">Xong</string>
+    <string name="batch_patch_action_stop">Dừng</string>
+    <string name="batch_patch_action_retry_unfinished">Thử lại mục chưa hoàn thành</string>
+    <string name="batch_patch_action_install_all">Cài đặt tất cả (%1$d)</string>
+    <string name="batch_patch_action_installing_progress">Đang cài đặt %1$d trên %2$d…</string>
+    <string name="batch_patch_action_attach_apk">Đính kèm APK</string>
+    <string name="batch_patch_action_download_apk">Tải xuống APK</string>
+    <string name="batch_patch_action_edit_patches">Chỉnh sửa bản vá</string>
+    <string name="batch_patch_action_choose_source">Nguồn</string>
+    <string name="batch_patch_action_force_version">Bắt buộc phiên bản</string>
+    <string name="batch_patch_action_exclude">Loại trừ</string>
+    <string name="batch_patch_action_include">Bao gồm</string>
+    <string name="batch_patch_action_install">Cài đặt</string>
+    <string name="batch_patch_action_mount">Gắn kết</string>
+    <string name="batch_patch_action_view_error">Xem lỗi</string>
+    <string name="batch_patch_action_save_selection">Lưu lựa chọn (%1$d)</string>
+    <string name="batch_patch_state_needs_apk">Cần APK</string>
+    <string name="batch_patch_state_no_patches">Không có bản vá</string>
+    <string name="batch_patch_state_no_selection">Không có bản vá nào được chọn</string>
+    <string name="batch_patch_state_excluded">Đã tối ưu</string>
+    <string name="batch_patch_state_running">Đang vá…</string>
+    <string name="batch_patch_state_cancelled">Đã hủy</string>
+    <string name="batch_patch_badge_forced">Bắt buộc</string>
+    <string name="batch_patch_badge_newer_version">có sẵn v%1$s</string>
+    <string name="batch_patch_badge_install_failed">Cài đặt không thành công</string>
+    <string name="batch_patch_source_saved">Đã lưu bản gốc</string>
+    <string name="batch_patch_source_attached">Tệp đính kèm</string>
+    <string name="batch_patch_detail_wrong_package">APK đính kèm dành cho %1$s thay vì %2$s</string>
+    <string name="batch_patch_detail_needs_apk">Không tìm thấy APK cục bộ. Hãy đính kèm hoặc tải xuống APK được hỗ trợ</string>
+    <string name="batch_patch_detail_version_mismatch">Phiên bản %1$s không được hỗ trợ chính thức bởi các bản vá đã bật</string>
+    <string name="batch_patch_detail_no_patches">Không có nguồn bản vá nào được bật hỗ trợ ứng dụng này.</string>
+    <string name="batch_patch_detail_no_selection">Không có bản vá nào được chọn cho ứng dụng này.</string>
+    <string name="batch_patch_detail_failed_patch">Lỗi tại bản vá: %1$s</string>
+    <string name="batch_patch_dialog_stop_title">Dừng vá hàng loạt?</string>
+    <string name="batch_patch_dialog_stop_message">Ứng dụng hiện đang được vá sẽ bị hủy và các ứng dụng còn lại trong hàng chờ sẽ bị bỏ qua. Các ứng dụng đã được vá sẽ được giữ nguyên</string>
+    <string name="batch_patch_dialog_stop_confirm">Dừng hàng loạt</string>
+    <string name="batch_patch_dialog_leave_title">Giữ hàng chờ vá cho lần sau?</string>
+    <string name="batch_patch_dialog_leave_message">Bạn có thể giữ hàng chờ này để thêm nhiều ứng dụng hơn và bắt đầu sau, hoặc xóa nó ngay bây giờ</string>
+    <string name="batch_patch_dialog_leave_keep">Giữ hàng chờ</string>
+    <string name="batch_patch_dialog_leave_clear">Xóa hàng đợi</string>
+    <string name="batch_patch_dialog_clear_title">Xóa hàng đợi vá hàng loạt?</string>
+    <string name="batch_patch_dialog_clear_message">Xóa tất cả ứng dụng khỏi hàng đợi vá hàng loạt hiện tại?</string>
+    <string name="batch_patch_dialog_error_title">Lỗi vá · %1$s</string>
+    <string name="batch_patch_dialog_source_title">Chọn nguồn vá · %1$s</string>
+    <string name="batch_patch_drop_hint">Kéo thả các tệp APK để đính kèm hoặc thêm vào hàng đợi hàng loạt</string>
+    <string name="batch_patch_already_running">Quá trình vá hàng loạt hiện đang chạy. Mở màn hình hàng loạt để kiểm tra tiến độ</string>
+    <string name="batch_home_banner_running_title">Đang tiến hành vá hàng loạt</string>
+    <string name="batch_home_banner_finished_title">Đã hoàn tất vá hàng loạt</string>
+    <string name="batch_home_banner_stopped_title">Đã dừng vá hàng loạt</string>
+    <string name="batch_home_banner_queued_title">Hàng chờ lô đã được lưu</string>
+    <string name="batch_home_banner_open_queue">Mở hàng chờ</string>
+    <string name="batch_home_updates_patch_all">Vá tất cả</string>
+    <string name="batch_home_multiselect_toggle">Chọn</string>
+    <string name="batch_home_multiselect_select_all">Chọn tất cả</string>
+    <string name="batch_home_multiselect_deselect_all">Bỏ chọn tất cả</string>
+    <string name="batch_home_multiselect_patch">Vá các mục đã chọn (%1$d)</string>
+    <string name="batch_home_multiselect_add">Thêm vào hàng chờ (%1$d)</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Trình thiết kế biểu tượng</string>
     <string name="icon_studio_shape_circle">Hình tròn</string>
@@ -567,6 +645,7 @@
     <string name="source_card_updates_manual">Thủ công (thay thế tệp)</string>
     <string name="source_card_loads_newest">Tệp .mpp mới nhất trong thư mục</string>
     <string name="source_card_loads_pr">Bản build pull request mới nhất</string>
+    <string name="source_card_loads_json">Từ manifest JSON</string>
     <string name="source_card_disabled">Nguồn này đã bị vô hiệu hóa. Hãy bật nó để tải các bản vá</string>
     <string name="source_card_disabled_tag">Đang tắt</string>
     <string name="source_card_last_enabled">Phải có ít nhất một nguồn được bật</string>
@@ -580,6 +659,7 @@
     <string name="source_card_show_in_folder">Hiển thị trong thư mục</string>
     <string name="source_card_more_description">Thêm tác vụ</string>
     <string name="source_card_browse_patches">Duyệt các bản vá</string>
+    <string name="source_card_report_issue">Báo cáo sự cố</string>
     <string name="source_card_priority">Độ ưu tiên %1$d</string>
     <string name="source_card_open_link">Mở %1$s trong trình duyệt</string>
     <string name="source_card_enable_description">Bật %1$s</string>
@@ -629,6 +709,8 @@
     <string name="patch_source_dialog_kind_local">Cục bộ</string>
     <string name="patch_source_dialog_valid_github">Kho lưu trữ GitHub</string>
     <string name="patch_source_dialog_valid_gitlab">Kho lưu trữ GitLab</string>
+    <string name="patch_source_dialog_valid_codeberg">Kho lưu trữ Codeberg</string>
+    <string name="patch_source_dialog_valid_json">Gói vá JSON</string>
     <string name="patch_source_dialog_valid_pr">Pull request #%1$s trên %2$s. Luôn sử dụng bản build mới nhất từ PR này</string>
     <string name="patch_source_dialog_builtin_note">Đây là nguồn bản vá tích hợp sẵn. Tên và vị trí của nó không thể thay đổi. Chuyển đổi giữa bản ổn định và tiền phát hành trên thẻ của nó</string>
     <!-- Signing Key Trust Dialog -->
@@ -652,17 +734,19 @@
     <string name="patch_source_dialog_local_file_label">Tệp cục bộ</string>
     <string name="patch_source_dialog_name_label">Tên</string>
     <string name="patch_source_dialog_name_placeholder">Bản vá tùy chỉnh của tôi</string>
-    <string name="patch_source_dialog_repo_url_label">URL kho lưu trữ</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo hoặc gitlab.com/owner/repo</string>
-    <string name="patch_source_dialog_repo_hint">Chấp nhận liên kết GitHub, GitLab hoặc morphe.software/add-source</string>
+    <string name="patch_source_dialog_repo_url_label">URL nguồn</string>
+    <string name="patch_source_dialog_repo_placeholder">github.com/owner/repo hoặc example.com/patches-bundle.json</string>
+    <string name="patch_source_dialog_repo_hint">Chấp nhận GitHub, GitLab, Codeberg, URL .json, hoặc liên kết morphe.software/add-source</string>
     <string name="patch_source_dialog_error_name_required">Bắt buộc nhập tên</string>
-    <string name="patch_source_dialog_error_invalid_url">Nhập URL GitHub hoặc GitLab hợp lệ</string>
+    <string name="patch_source_dialog_error_invalid_url">Nhập URL GitHub, GitLab, Codeberg hoặc .json hợp lệ</string>
     <string name="patch_source_dialog_error_invalid_file">Chọn tệp .mpp hợp lệ</string>
     <string name="patch_source_dialog_add_button">Thêm</string>
     <string name="patch_source_dialog_edit_title">Chỉnh sửa nguồn</string>
     <string name="patch_source_dialog_type_github_repo">Kho GitHub</string>
     <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
     <string name="patch_source_dialog_type_gitlab_repo">Kho GitLab</string>
+    <string name="patch_source_dialog_type_codeberg_repo">Kho lưu trữ Codeberg</string>
+    <string name="patch_source_dialog_type_json_bundle">Gói vá JSON</string>
     <string name="patch_source_dialog_mpp_or_folder_label">Tệp .mpp hoặc thư mục</string>
     <string name="patch_source_dialog_mpp_label">Tệp .mpp</string>
     <string name="patch_source_dialog_path_placeholder_dev">Đường dẫn đến tệp .mpp hoặc thư mục</string>
@@ -703,6 +787,19 @@
     <string name="update_banner_from_version">từ v%1$s</string>
     <string name="update_banner_later_button">Để sau</string>
     <string name="update_banner_skip_button">Bỏ qua v%1$s</string>
+    <string name="update_banner_downloading">Đang tải bản cập nhật · v%1$s</string>
+    <string name="update_banner_verifying">Đang xác minh bản cập nhật · v%1$s</string>
+    <string name="update_banner_verifying_subtitle">Đang kiểm tra gói đã tải về…</string>
+    <string name="update_banner_ready">Đã sẵn sàng cập nhật · v%1$s</string>
+    <string name="update_banner_ready_subtitle">Khởi động lại Morphe Desktop để hoàn tất cập nhật</string>
+    <string name="update_banner_ready_patching_subtitle">Hoàn tất vá lỗi trước khi khởi động lại</string>
+    <string name="update_banner_applying">Đang cài đặt bản cập nhật · v%1$s</string>
+    <string name="update_banner_applying_subtitle">Đang khởi động lại Morphe Desktop…</string>
+    <string name="update_banner_failed">Không thể cập nhật</string>
+    <string name="update_banner_restart_button">Khởi động lại ngay</string>
+    <string name="update_banner_open_releases">Mở các bản phát hành</string>
+    <string name="update_banner_homebrew_hint">Được quản lý bởi Homebrew · chạy brew upgrade morphe</string>
+    <string name="update_banner_progress_size">%1$s / %2$s</string>
     <string name="home_updating_sources">Đang cập nhật mã nguồn…</string>
     <string name="home_update_success">Cập nhật mã nguồn hoàn tất</string>
     <string name="home_update_success_subtitle">Đã cập nhật tất cả nguồn lên mới nhất</string>
@@ -791,11 +888,6 @@
     <string name="settings_section_strip_libs">Tách thư viện</string>
     <string name="settings_toggle_developer_options_label">Tùy chọn nhà phát triển</string>
     <string name="settings_toggle_developer_options_desc">Dành cho nhà phát triển bản vá. Mở khóa bộ tùy chọn quy trình làm việc để xây dựng và kiểm thử bản vá (xem tài liệu để biết danh sách đầy đủ). Hiện tại, đó là trỏ nguồn cục bộ vào một thư mục để Morphe luôn tải tệp .mpp mới nhất của nó</string>
-    <string name="settings_dev_bytecode_mode_label">Chế độ Bytecode</string>
-    <string name="settings_dev_bytecode_mode_desc">Chế độ chuyển đổi được áp dụng cho bytecode DEX trong quá trình vá</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Nhanh</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">An toàn</string>
-    <string name="settings_dev_bytecode_mode_full">Đầy đủ</string>
     <string name="settings_dev_validate_label">Xác thực dấu vân tay</string>
     <string name="settings_dev_validate_desc">Xác thực rằng mỗi match() chỉ khớp với một phương thức (vá chậm hơn, dùng để kiểm tra bản vá)</string>
     <string name="settings_dev_verify_sdk_label">Xác minh Android SDK</string>
@@ -816,8 +908,22 @@
     <string name="settings_output_folder_default">Thư mục của APK (mặc định)</string>
     <string name="settings_output_folder_picker_title">Chọn thư mục đầu ra</string>
     <string name="settings_output_folder_not_found">Không tìm thấy thư mục, sẽ được tạo ở lần vá tới</string>
+    <string name="settings_section_original_apks">Các tệp APK gốc</string>
+    <string name="settings_original_apks_mode_label">Giữ lại APK gốc</string>
+    <string name="settings_original_apks_mode_copy">Sao chép</string>
+    <string name="settings_original_apks_mode_move">Di chuyển</string>
+    <string name="settings_original_apks_mode_desc_copy">Sao chép APK gốc của mỗi ứng dụng sau khi vá, để có thể vá lại sau này. Chỉ giữ lại phiên bản mới nhất của mỗi ứng dụng</string>
+    <string name="settings_original_apks_mode_desc_move">Di chuyển APK gốc của mỗi ứng dụng sau khi vá, xóa nó khỏi nơi bạn đã chọn. Chỉ giữ lại phiên bản mới nhất của mỗi ứng dụng</string>
+    <string name="settings_original_apks_mode_desc_off">Các APK gốc không được giữ lại. Việc vá lại yêu cầu APK bạn đã chọn vẫn còn ở đó</string>
+    <string name="settings_original_apks_kept_title">Các APK gốc đã giữ lại</string>
+    <string name="settings_original_apks_open_button">Mở thư mục</string>
+    <string name="settings_original_apks_confirm_title">Xóa các APK gốc đã lưu?</string>
+    <string name="settings_original_apks_confirm_message">Thao tác này sẽ xóa mọi APK gốc mà Morphe đã lưu. Việc vá lại ứng dụng sẽ cần APK đó một lần nữa</string>
+    <string name="settings_section_adb_install">ADB &amp; Cài đặt</string>
     <string name="settings_toggle_auto_start_adb_label">Tự động khởi động ADB</string>
     <string name="settings_toggle_auto_start_adb_desc">Khởi chạy daemon ADB khi mở ứng dụng để theo dõi các thiết bị đã kết nối. Khi tắt, Morphe không bao giờ khởi động máy chủ và các tính năng cài đặt/đẩy tệp bị vô hiệu hóa</string>
+    <string name="settings_toggle_auto_install_label">Tự động cài đặt sau khi vá</string>
+    <string name="settings_toggle_auto_install_desc">Tự động cài đặt hoặc gắn các ứng dụng đã vá trên thiết bị ADB được chọn sau khi quá trình vá hoàn tất</string>
     <string name="settings_section_storage">Bộ nhớ &amp; bộ nhớ đệm</string>
     <string name="settings_cache_clear_all_title">Xóa tất cả bộ nhớ đệm</string>
     <string name="settings_cache_category_patches">Số bản vá</string>
@@ -890,8 +996,8 @@
     <string name="settings_cert_info_sha256">Vân tay SHA-256</string>
     <string name="settings_cert_info_sha1">Vân tay SHA-1</string>
     <string name="settings_cert_info_could_not_read">Không thể đọc kho khóa. Kiểm tra mật khẩu và bí danh</string>
-    <string name="settings_cert_warning_alias_not_found">Không tìm thấy bí danh \"%1$s\" trong kho khóa</string>
-    <string name="settings_cert_warning_key_password_incorrect">Mật khẩu khóa không đúng cho bí danh \"%1$s\"</string>
+    <string name="settings_cert_warning_alias_not_found">Không tìm thấy bí danh "%1$s" trong kho khóa</string>
+    <string name="settings_cert_warning_key_password_incorrect">Mật khẩu khóa không đúng cho bí danh "%1$s"</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Nhật ký thời gian chạy của ứng dụng đã vá</string>
     <string name="settings_runtime_logs_desc">Thu thập nhật ký từ điện thoại sau khi ứng dụng đã vá gặp sự cố hoặc hoạt động bất thường. Xóa trước khi tái hiện lỗi, sau đó lưu đầu ra đã lọc để đính kèm vào báo cáo lỗi</string>
@@ -910,7 +1016,7 @@
     <string name="settings_github_pat_label">Mã thông báo truy cập cá nhân</string>
     <!-- App Info Dialog -->
     <string name="about_component">Máy tính để bàn</string>
-    <string name="about_version_patcher_library">Patcher v%1$s · Thư viện v%2$s</string>
+    <string name="about_version_patcher">Trình vá v%1$s</string>
     <string name="about_update_available">Đã có bản cập nhật: %1$s</string>
     <string name="about_up_to_date">Đã cập nhật</string>
     <string name="about_links">Liên kết chính chủ</string>
@@ -928,7 +1034,6 @@
     <string name="people_more">Và %1$s người khác</string>
     <string name="people_unavailable">Không thể tải danh sách</string>
     <!-- Changelog Dialog -->
-    <string name="changelog_badge_installed">Đã cài đặt</string>
     <string name="changelog_badge_latest">Mới nhất</string>
     <string name="changelog_badge_prerelease">Bản phát hành trước</string>
     <string name="changelog_date_today">Hôm nay</string>

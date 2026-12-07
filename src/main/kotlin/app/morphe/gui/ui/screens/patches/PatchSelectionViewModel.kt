@@ -7,6 +7,7 @@ package app.morphe.gui.ui.screens.patches
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.morphe.engine.OriginalApkStore
 import app.morphe.engine.PatchEngine
 import app.morphe.engine.PatchEngine.Config.Companion.DEFAULT_KEYSTORE_ALIAS
 import app.morphe.engine.PatchEngine.Config.Companion.DEFAULT_KEYSTORE_PASSWORD
@@ -24,15 +25,16 @@ import app.morphe.engine.patches.PatchResolver
 import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.model.PatchLockState
 import app.morphe.engine.model.PatchMetadata
+import app.morphe.engine.model.forBuildIn
 import app.morphe.engine.model.lockState
 import app.morphe.engine.util.Logger
+import app.morphe.gui.batch.BatchSelectionEditResult
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
 import app.morphe.gui.data.repository.SeenPatchesRepository
 import app.morphe.gui.util.AvatarLoader
 import app.morphe.gui.util.PatchSourceNaming
 import app.morphe.morphe_desktop.generated.resources.*
-import app.morphe.patcher.dex.BytecodeMode
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.resource.CpuArchitecture
 import kotlinx.coroutines.runBlocking
@@ -53,7 +55,9 @@ data class BundlePatches(
     val bundleName: String,
     val patches: List<PatchMetadata>,
     val sourceType: PatchSourceType = PatchSourceType.DEFAULT,
-    val avatarUrl: String? = null,
+    val avatarUrls: List<String> = emptyList(),
+    val sourceUrl: String? = null,
+    val patchesFilePath: String? = null,
 )
 
 class PatchSelectionViewModel(
@@ -80,6 +84,7 @@ class PatchSelectionViewModel(
     /** Maps source names to stable source IDs. */
     private val sourceIdsByName: Map<String, String> = emptyMap(),
     private val enabledSources: List<PatchSource> = emptyList(),
+    initialUseMount: Boolean = false,
 ) : ViewModel() {
 
     // Resolved primary patch file path (may differ if redownloaded).
@@ -90,10 +95,15 @@ class PatchSelectionViewModel(
     private var autoCleanupTempFiles: Boolean = true
     private var currentEngineConfig: EngineConfig? = null
 
+    // Per bundle, the patches only another build of the app gets. Builds share saved preferences,
+    // so a save for this build keeps what was chosen for them
+    private var otherBuildPatchesByBundle: Map<String, Set<String>> = emptyMap()
+
     private val _uiState = MutableStateFlow(
         PatchSelectionUiState(
             apkArchitectures = apkArchitectures,
             stripLibsStatus = computeStripLibsStatus(apkArchitectures, AndroidArchitectures.ALL),
+            isRootMode = initialUseMount,
         )
     )
     val uiState: StateFlow<PatchSelectionUiState> = _uiState.asStateFlow()
@@ -154,7 +164,17 @@ class PatchSelectionViewModel(
             val patchesResult = loadFromAllPaths()
 
             patchesResult.fold(
-                onSuccess = { rawBundles ->
+                onSuccess = { loadedBundles ->
+                    val buildPatches = withContext(Dispatchers.IO) {
+                        loadedBundles.map { it.patches }.forBuildIn(packageName, File(apkPath))
+                    }
+                    val rawBundles = loadedBundles.zip(buildPatches) { bundle, patches ->
+                        if (patches === bundle.patches) bundle else bundle.copy(patches = patches)
+                    }
+                    otherBuildPatchesByBundle = loadedBundles.zip(rawBundles).associate { (loaded, narrowed) ->
+                        loaded.bundleId to loaded.patches.mapTo(mutableSetOf()) { it.name } -
+                            narrowed.patches.mapTo(mutableSetOf()) { it.name }
+                    }
                     Logger.info(
                         "Loaded ${rawBundles.size} bundle(s), " +
                             "${rawBundles.sumOf { it.patches.size }} total patches for $packageName"
@@ -245,7 +265,7 @@ class PatchSelectionViewModel(
                         } else {
                             savedByBundle[bundle.bundleId] ?: defaultsByBundle[bundle.bundleId].orEmpty()
                         }
-                        bundle.bundleId to initial
+                        bundle.bundleId to adjustSelectionForLockState(bundle, initial)
                     }
 
                     if (anyBundleHasSaved) {
@@ -321,14 +341,16 @@ class PatchSelectionViewModel(
             } else {
                 PatchSourceType.GITHUB
             }
-            val avatarUrl = matchedSource?.let { AvatarLoader.resolveAvatarUrl(it) }
+            val avatarUrls = matchedSource?.let(AvatarLoader::resolveAvatarUrls).orEmpty()
 
             BundlePatches(
                 bundleId = "bundle-$idx-${File(path).nameWithoutExtension}",
                 bundleName = displayName,
                 patches = patches.sortedBy { it.name.lowercase() },
                 sourceType = sourceType,
-                avatarUrl = avatarUrl,
+                avatarUrls = avatarUrls,
+                sourceUrl = matchedSource?.url,
+                patchesFilePath = path,
             )
         }
 
@@ -534,7 +556,6 @@ class PatchSelectionViewModel(
     fun runInfo(engineConfig: EngineConfig? = currentEngineConfig): RunInfo {
         val devInfo = if (engineConfig?.developerOptions == true) {
             RunInfo.DeveloperOptionsInfo(
-                bytecodeMode = engineConfig.bytecodeMode,
                 validateFingerprints = engineConfig.validateFingerprints,
                 verifyWithSdk = engineConfig.verifyWithSdk,
                 sdkPath = if (engineConfig.verifyWithSdk) engineConfig.resolvedAndroidSdkPath()?.absolutePath else null,
@@ -588,13 +609,15 @@ class PatchSelectionViewModel(
                 val patchNamesInBundle = patches.mapTo(mutableSetOf()) { it.name }
                 val scopedOptions = groupedOptions.filterKeys { it in patchNamesInBundle }
 
-                seenPatchesRepository.save(packageName, bundleName, patchNamesInBundle)
+                val otherBuildPatches = otherBuildPatchesByBundle[bundleId].orEmpty()
+                seenPatchesRepository.save(packageName, bundleName, patchNamesInBundle, keeping = otherBuildPatches)
                 preferencesRepository.save(
                     sourceName = bundleName,
                     packageName = packageName,
                     enabledPatchNames = enabledNames,
                     disabledPatchNames = disabledNames,
                     options = scopedOptions,
+                    keeping = otherBuildPatches,
                 )
             }
 
@@ -610,13 +633,21 @@ class PatchSelectionViewModel(
 
     fun createPatchConfig(continueOnError: Boolean = false): PatchEngine.Config {
         saveCurrentSelection()
+        val state = _uiState.value
+
+        // Name the output after the first bundle with selected patches, not the first enabled source.
+        val namingPatchesFilePath = state.bundles
+            .firstOrNull { state.selectedByBundle[it.bundleId].orEmpty().isNotEmpty() }
+            ?.patchesFilePath
+            ?: actualPatchesFilePath
 
         // Resolve output APK file destination.
         val inputFile = File(apkPath)
         val outputFile = ApkOutputNaming.outputApkPath(
             inputApk = inputFile,
-            patchesFile = File(actualPatchesFilePath),
-            baseOutputDir = defaultOutputDirectory?.let { File(it) },
+            patchesFile = File(namingPatchesFilePath),
+            baseOutputDir = defaultOutputDirectory?.let { File(it) }
+                ?: runBlocking { OriginalApkStore.shared.outputBaseFor(inputFile) },
             appDisplayName = apkName,
             appVersion = apkVersion,
         )
@@ -624,14 +655,9 @@ class PatchSelectionViewModel(
         // Flatten selections across bundles for patch engine execution.
         val (selectedPatchNames, disabledPatchNames) = flattenSelection()
 
-        val keepArches = (uiState.value.stripLibsStatus as? StripLibsStatus.WillStrip)
-            ?.keeping
-            ?.mapNotNull { CpuArchitecture.valueOfOrNull(it) }
-            ?.toSet()
-            ?: emptySet()
+        val keepArches = state.stripLibsStatus.architecturesToKeep()
 
         // Capture selection and source snapshots for history tracking.
-        val state = _uiState.value
         val selectionByBundle = state.bundles.associate { bundle ->
             bundle.bundleName to state.selectedByBundle[bundle.bundleId].orEmpty()
         }
@@ -652,7 +678,6 @@ class PatchSelectionViewModel(
         }
 
         val engineCfg = currentEngineConfig ?: runBlocking { engineConfigRepository.loadConfig() }
-        val devMode = engineCfg.developerOptions
 
         return PatchEngine.Config(
             inputApk = inputFile,
@@ -667,11 +692,9 @@ class PatchSelectionViewModel(
             forceCompatibility = true,
             architecturesToKeep = keepArches,
             failOnError = !continueOnError,
-            bytecodeMode = if (devMode) engineCfg.resolvedBytecodeMode() else BytecodeMode.STRIP_FAST,
-            validate = devMode && engineCfg.validateFingerprints,
-            sdkToolsPath = if (devMode) engineCfg.resolvedAndroidSdkPath() else null,
             disablePurge = !autoCleanupTempFiles,
             recordHistory = true,
+            saveOriginalApk = engineCfg.saveOriginalApkMode(),
             appDisplayName = apkName,
             historyMetadata = PatchEngine.HistoryMetadata(
                 originalPackageName = packageName,
@@ -681,6 +704,22 @@ class PatchSelectionViewModel(
                 patchOptionValues = _uiState.value.patchOptionValues,
                 sourcesSnapshot = activeSources,
             ),
+        )
+    }
+
+    /** Captures current selections, options, and root-mount choice for batch editing without persisting to disk. */
+    fun captureBatchEditSnapshot(): BatchSelectionEditResult {
+        val state = _uiState.value
+        val (enabled, disabled) = flattenSelection()
+        val selectedByBundleName = state.bundles.associate { bundle ->
+            bundle.bundleName to state.selectedByBundle[bundle.bundleId].orEmpty()
+        }
+        return BatchSelectionEditResult(
+            selectedByBundle = selectedByBundleName,
+            enabledPatchNames = enabled.toSet(),
+            disabledPatchNames = disabled.toSet(),
+            patchOptionValues = state.patchOptionValues,
+            useMount = state.isRootMode,
         )
     }
 
@@ -835,9 +874,6 @@ class PatchSelectionViewModel(
                 if (useExclusive) appendLine("  --exclusive \\")
                 striplibsArg?.let { appendLine("  --striplibs $it \\") }
                 if (engineConfig?.developerOptions == true) {
-                    if (engineConfig.bytecodeMode != "STRIP_FAST") {
-                        appendLine("  --bytecode-mode ${engineConfig.bytecodeMode} \\")
-                    }
                     if (engineConfig.validateFingerprints) {
                         appendLine("  --validate \\")
                     }
@@ -878,9 +914,6 @@ class PatchSelectionViewModel(
             if (useExclusive) parts.add("--exclusive")
             striplibsArg?.let { parts.add("--striplibs $it") }
             if (engineConfig?.developerOptions == true) {
-                if (engineConfig.bytecodeMode != "STRIP_FAST") {
-                    parts.add("--bytecode-mode ${engineConfig.bytecodeMode}")
-                }
                 if (engineConfig.validateFingerprints) {
                     parts.add("--validate")
                 }
@@ -950,7 +983,6 @@ data class RunInfo(
     )
 
     data class DeveloperOptionsInfo(
-        val bytecodeMode: String,
         val validateFingerprints: Boolean,
         val verifyWithSdk: Boolean,
         val sdkPath: String?,
@@ -1052,3 +1084,11 @@ internal fun computeStripLibsStatus(
         )
     }
 }
+
+/** Architectures for [PatchEngine.Config.architecturesToKeep], empty keeps all of them. */
+internal fun StripLibsStatus.architecturesToKeep(): Set<CpuArchitecture> =
+    (this as? StripLibsStatus.WillStrip)
+        ?.keeping
+        ?.mapNotNull { CpuArchitecture.valueOfOrNull(it) }
+        ?.toSet()
+        ?: emptySet()

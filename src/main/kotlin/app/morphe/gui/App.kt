@@ -27,6 +27,7 @@ import androidx.navigation.toRoute
 import app.morphe.engine.PatchEngine
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.util.Logger
+import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.data.model.MorpheFill
 import app.morphe.gui.data.repository.ActiveMode
 import app.morphe.gui.data.repository.ConfigRepository
@@ -39,6 +40,7 @@ import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.rememberSettingsStateHolder
+import app.morphe.gui.ui.screens.batch.BatchPatcherScreen
 import app.morphe.gui.ui.screens.home.HomeScreen
 import app.morphe.gui.ui.screens.patches.PatchSelectionScreen
 import app.morphe.gui.ui.screens.patches.PatchesScreen
@@ -92,6 +94,9 @@ data class ResultScreenRoute(
 @Serializable
 data object SettingsScreenRoute
 
+@Serializable
+data object BatchPatcherScreenRoute
+
 data class PatchSelectionParams(
     val apkPath: String,
     val apkName: String,
@@ -103,6 +108,8 @@ data class PatchSelectionParams(
     val initialSelectionByBundle: Map<String, Set<String>> = emptyMap(),
     val initialPatchOptions: Map<String, String> = emptyMap(),
     val apkVersion: String = "",
+    val batchEditPackageName: String? = null,
+    val initialUseMount: Boolean = false,
 )
 
 val LocalNavController = compositionLocalOf<NavHostController> {
@@ -151,6 +158,8 @@ val LocalIsPatching = compositionLocalOf<State<Boolean>> {
     error("No LocalIsPatching provided")
 }
 
+val LocalExitApplication = staticCompositionLocalOf { {} }
+
 val LocalBackgroundType = compositionLocalOf<MutableState<BackgroundType>> { 
     error("No background type provided") 
 }
@@ -190,13 +199,17 @@ val LocalAdbPreference = staticCompositionLocalOf<AdbPreferenceState> {
 
 @Composable
 fun app(
-    initialSimplifiedMode: Boolean = true
+    initialSimplifiedMode: Boolean = true,
+    onExitApplication: () -> Unit = {},
 ) {
     KoinApplication(koinConfiguration {
         logger(KoinLoggerAdapter)
         modules(appModule)
     }) {
-        appContent(initialSimplifiedMode = initialSimplifiedMode)
+        appContent(
+            initialSimplifiedMode = initialSimplifiedMode,
+            onExitApplication = onExitApplication,
+        )
     }
 }
 
@@ -215,14 +228,17 @@ private object KoinLoggerAdapter : KoinLogger(KoinLevel.INFO) {
 
 @Composable
 private fun appContent(
-    initialSimplifiedMode: Boolean
+    initialSimplifiedMode: Boolean,
+    onExitApplication: () -> Unit,
 ) {
     val configRepository: ConfigRepository = koinInject()
     val engineConfigRepository: EngineConfigRepository = koinInject()
     val patchSourceManager: PatchSourceManager = koinInject()
     val updateCheckRepository: UpdateCheckRepository = koinInject()
     val patchingSessionTracker: PatchingSessionTracker = koinInject()
+    val batchPatchCoordinator: BatchPatchCoordinator = koinInject()
     val patchingSession by patchingSessionTracker.state.collectAsState()
+    val batchState by batchPatchCoordinator.state.collectAsState()
     val scope = rememberCoroutineScope()
     val enableParallaxState = remember { mutableStateOf(true) }
     val (parallaxState, parallaxMod) = rememberParallaxState(
@@ -383,7 +399,9 @@ private fun appContent(
         showAppIconsState = showAppIconsState,
         showMoreAppsCardState = showMoreAppsCardState,
     )
-    val isPatchingState = rememberUpdatedState(patchingSession.isInProgress)
+    val isPatchingState = rememberUpdatedState(
+        patchingSession.isInProgress || batchState?.isActive == true
+    )
 
     val targetDirection = if (appLanguage.isRtlLanguage()) LayoutDirection.Rtl else LayoutDirection.Ltr
 
@@ -402,6 +420,7 @@ private fun appContent(
                 LocalAdbPreference provides adbPreferenceState,
                 LocalSettingsState provides settingsState,
                 LocalIsPatching provides isPatchingState,
+                LocalExitApplication provides onExitApplication,
                 LocalBackgroundType provides backgroundTypeState,
                 LocalEnableParallax provides enableParallaxState,
                 LocalParallaxState provides parallaxState,
@@ -498,6 +517,9 @@ private fun appContent(
                                             composable<ResultScreenRoute> { backStackEntry ->
                                                 val route = backStackEntry.toRoute<ResultScreenRoute>()
                                                 ResultScreen(outputPath = route.outputPath, isMount = route.isMount)
+                                            }
+                                            composable<BatchPatcherScreenRoute> {
+                                                BatchPatcherScreen()
                                             }
                                             composable<SettingsScreenRoute>(
                                                 enterTransition = { Animations.pushEnter },

@@ -15,6 +15,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import app.morphe.engine.SaveOriginalApk
 import app.morphe.gui.data.constants.AppConstants
 import app.morphe.gui.data.model.UpdateChannelPreference
 import app.morphe.gui.ui.components.MorpheDropdownItem
@@ -30,17 +31,21 @@ internal data class SystemSearchVisibility(
     val autoCleanup: Boolean,
     val updateChannel: Boolean,
     val outputFolder: Boolean,
+    val originalApks: Boolean,
     val autoStartAdb: Boolean,
+    val autoInstall: Boolean,
     val storage: Boolean,
     val versionInfo: Boolean,
     val changelog: Boolean,
     val licenses: Boolean,
     val documentation: Boolean,
 ) {
+    val hasAdbSection: Boolean
+        get() = autoStartAdb || autoInstall
     val hasAboutSection: Boolean
         get() = versionInfo || changelog || licenses || documentation
     val any: Boolean
-        get() = autoCleanup || updateChannel || outputFolder || autoStartAdb || storage || hasAboutSection
+        get() = autoCleanup || updateChannel || outputFolder || originalApks || hasAdbSection || storage || hasAboutSection
 }
 
 @Composable
@@ -50,7 +55,9 @@ internal fun rememberSystemSearchVisibility(query: String): SystemSearchVisibili
             autoCleanup = true,
             updateChannel = true,
             outputFolder = true,
+            originalApks = true,
             autoStartAdb = true,
+            autoInstall = true,
             storage = true,
             versionInfo = true,
             changelog = true,
@@ -68,8 +75,15 @@ internal fun rememberSystemSearchVisibility(query: String): SystemSearchVisibili
     val channelOffDesc = stringResource(Res.string.settings_channel_desc_off)
     val outputTitle = stringResource(Res.string.settings_section_output_folder)
     val outputDesc = stringResource(Res.string.settings_output_folder_desc)
+    val originalSection = stringResource(Res.string.settings_section_original_apks)
+    val keepOriginalTitle = stringResource(Res.string.settings_original_apks_mode_label)
+    val keepOriginalCopyDesc = stringResource(Res.string.settings_original_apks_mode_desc_copy)
+    val keepOriginalMoveDesc = stringResource(Res.string.settings_original_apks_mode_desc_move)
+    val adbSection = stringResource(Res.string.settings_section_adb_install)
     val adbTitle = stringResource(Res.string.settings_toggle_auto_start_adb_label)
     val adbDesc = stringResource(Res.string.settings_toggle_auto_start_adb_desc)
+    val autoInstallTitle = stringResource(Res.string.settings_toggle_auto_install_label)
+    val autoInstallDesc = stringResource(Res.string.settings_toggle_auto_install_desc)
     val storageSection = stringResource(Res.string.settings_section_storage)
     val storageClearAll = stringResource(Res.string.settings_cache_clear_all_title)
     val patchesCat = stringResource(Res.string.settings_cache_category_patches)
@@ -104,7 +118,33 @@ internal fun rememberSystemSearchVisibility(query: String): SystemSearchVisibili
             "release",
         ),
         outputFolder = matchesSettingQuery(query, outputTitle, outputDesc, "output", "folder", "directory", "save"),
-        autoStartAdb = matchesSettingQuery(query, adbTitle, adbDesc, "adb", "daemon", "usb", "install"),
+        originalApks = matchesSettingQuery(
+            query,
+            originalSection,
+            keepOriginalTitle,
+            keepOriginalCopyDesc,
+            keepOriginalMoveDesc,
+            "original",
+            "apk",
+            "keep",
+            "copy",
+            "move",
+            "backup",
+            "repatch",
+        ),
+        autoStartAdb = matchesSettingQuery(query, adbSection, adbTitle, adbDesc, "adb", "daemon", "usb", "install"),
+        autoInstall = matchesSettingQuery(
+            query,
+            adbSection,
+            autoInstallTitle,
+            autoInstallDesc,
+            "auto",
+            "install",
+            "adb",
+            "patching",
+            "device",
+            "mount",
+        ),
         storage = matchesSettingQuery(
             query,
             storageSection,
@@ -221,17 +261,68 @@ internal fun SystemSection(
             }
         }
 
-        if (visibility.autoStartAdb) {
-            SettingsGroup {
-                toggleItem(
-                    key = "auto_start_adb",
-                    icon = MorpheIcons.ADB,
-                    title = stringResource(Res.string.settings_toggle_auto_start_adb_label),
-                    description = stringResource(Res.string.settings_toggle_auto_start_adb_desc),
-                    checked = settings.autoStartAdb,
-                    enabled = !isPatching,
-                    onCheckedChange = settings::setAutoStartAdb,
-                )
+        if (visibility.originalApks) {
+            SettingsSection(
+                title = stringResource(Res.string.settings_section_original_apks),
+                icon = MorpheIcons.Save,
+            ) {
+                SettingsGroup {
+                    val currentMode = engineConfig.saveOriginalApkMode()
+                    dropdownItem(
+                        key = "save_original_apks",
+                        icon = MorpheIcons.DownloadDone,
+                        title = stringResource(Res.string.settings_original_apks_mode_label),
+                        description = when {
+                            isPatching -> stringResource(Res.string.disabled_while_patching)
+                            currentMode == SaveOriginalApk.COPY -> stringResource(Res.string.settings_original_apks_mode_desc_copy)
+                            currentMode == SaveOriginalApk.MOVE -> stringResource(Res.string.settings_original_apks_mode_desc_move)
+                            else -> stringResource(Res.string.settings_original_apks_mode_desc_off)
+                        },
+                        enabled = !isPatching,
+                        selectedLabel = originalApkModeLabel(currentMode),
+                        items = listOf(SaveOriginalApk.COPY, SaveOriginalApk.MOVE, null).map { mode ->
+                            MorpheDropdownItem(
+                                label = originalApkModeLabel(mode),
+                                selected = currentMode == mode,
+                                onClick = { settings.setSaveOriginalApkMode(mode) },
+                            )
+                        },
+                    )
+                    blockItem(key = "original_apks_storage") {
+                        OriginalApksSection(enabled = !isPatching)
+                    }
+                }
+            }
+        }
+
+        if (visibility.hasAdbSection) {
+            val isSearching = searchQuery.isNotBlank()
+            SettingsSection(
+                title = stringResource(Res.string.settings_section_adb_install),
+                icon = MorpheIcons.ADB,
+            ) {
+                SettingsGroup {
+                    toggleItem(
+                        key = "auto_start_adb",
+                        visible = visibility.autoStartAdb,
+                        icon = MorpheIcons.ADB,
+                        title = stringResource(Res.string.settings_toggle_auto_start_adb_label),
+                        description = stringResource(Res.string.settings_toggle_auto_start_adb_desc),
+                        checked = settings.autoStartAdb,
+                        enabled = !isPatching,
+                        onCheckedChange = settings::setAutoStartAdb,
+                    )
+                    toggleItem(
+                        key = "auto_install_after_patching",
+                        visible = visibility.autoInstall && (settings.autoStartAdb || isSearching),
+                        icon = MorpheIcons.InstallMobile,
+                        title = stringResource(Res.string.settings_toggle_auto_install_label),
+                        description = stringResource(Res.string.settings_toggle_auto_install_desc),
+                        checked = engineConfig.autoInstallAfterPatching,
+                        enabled = !isPatching && settings.autoStartAdb,
+                        onCheckedChange = settings::setAutoInstallAfterPatching,
+                    )
+                }
             }
         }
 
@@ -297,6 +388,13 @@ internal fun SystemSection(
             }
         }
     }
+}
+
+@Composable
+private fun originalApkModeLabel(mode: SaveOriginalApk?): String = when (mode) {
+    SaveOriginalApk.COPY -> stringResource(Res.string.settings_original_apks_mode_copy)
+    SaveOriginalApk.MOVE -> stringResource(Res.string.settings_original_apks_mode_move)
+    null -> stringResource(Res.string.off)
 }
 
 @Composable

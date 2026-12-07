@@ -18,14 +18,17 @@
     <!-- Patch Selection Screen -->
     <!-- Patching Screen -->
     <!-- Result Screen -->
+    <!-- Batch Patching -->
     <!-- Icon Studio -->
     <!-- Source Management Sheet -->
     <string name="source_card_disabled_tag">បានផ្ដាច់</string>
     <!-- Signing Key Trust Dialog -->
     <!-- Patch Source Dialogs -->
+    <string name="patch_source_dialog_repo_url_label">URL ប្រភព</string>
     <!-- Device Indicator -->
     <!-- Error Dialog -->
     <!-- Banners -->
+    <string name="update_banner_failed">ការអាប់ដេតបានបរាជ័យ</string>
     <string name="home_updating_sources">កំពុងអាប់ដេតប្រភព…</string>
     <string name="home_update_success">អាប់ដេតប្រភពបានបញ្ចប់</string>
     <string name="home_update_success_subtitle">ប្រភពរបស់អ្នកទាន់សម័យហើយ</string>

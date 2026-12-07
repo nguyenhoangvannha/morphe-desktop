@@ -85,6 +85,182 @@
 
 * Add search to add patch source dialog using online catalog
 
+## [2.6.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.2...v2.6.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([e4e4f2c](https://github.com/MorpheApp/morphe-desktop/commit/e4e4f2cad7f9da60a61f133c8667d285b450e966))
+
+## [2.6.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.1...v2.6.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* Strip escaped quotes from Crowdin translations ([9362696](https://github.com/MorpheApp/morphe-desktop/commit/9362696704667250459666fb2d4f076ad247a868))
+
+## [2.6.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.6.0...v2.6.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([bfad938](https://github.com/MorpheApp/morphe-desktop/commit/bfad93849bf6b5b56b32c8babdca18b071783b60))
+
+# [2.6.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.5.0...v2.6.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* Narrow patches to a build only by their own source's form factors ([d3f421e](https://github.com/MorpheApp/morphe-desktop/commit/d3f421e4f0db37251540d0450c2980c299369ae2))
+
+
+### Features
+
+* Add signed in-app and CLI self-updater ([#463](https://github.com/MorpheApp/morphe-desktop/issues/463)) ([0810a4c](https://github.com/MorpheApp/morphe-desktop/commit/0810a4c4781a8cb84c7a32ae59642bd3bfdc2ce8))
+
+# [2.6.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.5.0...v2.6.0-dev.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* Narrow patches to a build only by their own source's form factors ([d3f421e](https://github.com/MorpheApp/morphe-desktop/commit/d3f421e4f0db37251540d0450c2980c299369ae2))
+
+
+### Features
+
+* Add signed in-app and CLI self-updater ([#463](https://github.com/MorpheApp/morphe-desktop/issues/463)) ([0810a4c](https://github.com/MorpheApp/morphe-desktop/commit/0810a4c4781a8cb84c7a32ae59642bd3bfdc2ce8))
+
+# [2.5.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.4.0...v2.5.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* Keep empty keystore entry password when signing ([#472](https://github.com/MorpheApp/morphe-desktop/issues/472)) ([f23031b](https://github.com/MorpheApp/morphe-desktop/commit/f23031b0b47c520d124e2a8e759817564b7d04bc))
+* Match patches to the version code of the APK through the patcher ([e456cfb](https://github.com/MorpheApp/morphe-desktop/commit/e456cfbf343e46f0ba760d6827f0cde618cd6521))
+* Read and merge bundles the way the manager does ([25c6dcf](https://github.com/MorpheApp/morphe-desktop/commit/25c6dcf2c55109be14b9aa77225c4861b9158e93))
+* Remove the bytecode mode setting ([c8fbe36](https://github.com/MorpheApp/morphe-desktop/commit/c8fbe369160c3ac962fbf8bb2ccad95292924804))
+* Update Patcher dependency ([fd2d06c](https://github.com/MorpheApp/morphe-desktop/commit/fd2d06c49b87486fda25540d4979d5acc1d5ec8b))
+
+
+### Features
+
+* Add batch patching and auto-install support ([#462](https://github.com/MorpheApp/morphe-desktop/issues/462)) ([4799cd5](https://github.com/MorpheApp/morphe-desktop/commit/4799cd5da380a32bc23b799473d298fbc2f7594a))
+* Offer only the patches of the build an APK is for ([#470](https://github.com/MorpheApp/morphe-desktop/issues/470)) ([4ac71be](https://github.com/MorpheApp/morphe-desktop/commit/4ac71be897e47d8cb31dcdfd9039a47d38533273))
+
+# [2.5.0-dev.4](https://github.com/MorpheApp/morphe-desktop/compare/v2.5.0-dev.3...v2.5.0-dev.4) (2026-11-29)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([fd2d06c](https://github.com/MorpheApp/morphe-desktop/commit/fd2d06c49b87486fda25540d4979d5acc1d5ec8b))
+
+# [2.5.0-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.5.0-dev.2...v2.5.0-dev.3) (2026-11-29)
+
+
+### Bug Fixes
+
+* Match patches to the version code of the APK through the patcher ([e456cfb](https://github.com/MorpheApp/morphe-desktop/commit/e456cfbf343e46f0ba760d6827f0cde618cd6521))
+* Read and merge bundles the way the manager does ([25c6dcf](https://github.com/MorpheApp/morphe-desktop/commit/25c6dcf2c55109be14b9aa77225c4861b9158e93))
+
+# [2.5.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.5.0-dev.1...v2.5.0-dev.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* Remove the bytecode mode setting ([c8fbe36](https://github.com/MorpheApp/morphe-desktop/commit/c8fbe369160c3ac962fbf8bb2ccad95292924804))
+
+
+### Features
+
+* Offer only the patches of the build an APK is for ([#470](https://github.com/MorpheApp/morphe-desktop/issues/470)) ([4ac71be](https://github.com/MorpheApp/morphe-desktop/commit/4ac71be897e47d8cb31dcdfd9039a47d38533273))
+
+# [2.5.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.4.0...v2.5.0-dev.1) (2026-11-28)
+
+
+### Features
+
+* Add batch patching and auto-install support ([#462](https://github.com/MorpheApp/morphe-desktop/issues/462)) ([4799cd5](https://github.com/MorpheApp/morphe-desktop/commit/4799cd5da380a32bc23b799473d298fbc2f7594a))
+
+# [2.4.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.3.0...v2.4.0) (2026-11-26)
+
+
+### Bug Fixes
+
+* Correct Strip libs and output naming ([7a59d00](https://github.com/MorpheApp/morphe-desktop/commit/7a59d0060050a2e1fdc816046544b73ce036354c))
+* Hide language subtext when it matches the title ([b5c5ae8](https://github.com/MorpheApp/morphe-desktop/commit/b5c5ae89f657ceed8ad6ad620f0f5383621a2d32))
+* Prevent concurrent writes from corrupting config ([6e0fb6c](https://github.com/MorpheApp/morphe-desktop/commit/6e0fb6c6afb7a0098132e97b41b479c9b4831ce4))
+* Show update badge only when relevant patches are available ([#455](https://github.com/MorpheApp/morphe-desktop/issues/455)) ([4c9a3b8](https://github.com/MorpheApp/morphe-desktop/commit/4c9a3b8f972bf7ac22418258776b25e6f3146508))
+* Stop root mount from keeping the old patched APK ([97be3df](https://github.com/MorpheApp/morphe-desktop/commit/97be3df70f3d90ea6304d09f6494024fbe58e419))
+* Support fractional scaling on X11 and XWayland ([#446](https://github.com/MorpheApp/morphe-desktop/issues/446)) ([edfe717](https://github.com/MorpheApp/morphe-desktop/commit/edfe717d39456e26ffb6e2cd0a18fca2b2b73e8c))
+* Unmount root mounted apps with the whole command ([#460](https://github.com/MorpheApp/morphe-desktop/issues/460)) ([547f1f5](https://github.com/MorpheApp/morphe-desktop/commit/547f1f52558b85f850b2890b5760de01e8e5f40b))
+* Update Patcher and ARSCLib dependency ([683899a](https://github.com/MorpheApp/morphe-desktop/commit/683899a9f2bcb531a3998de8ee3396dd6237f720))
+
+
+### Features
+
+* Add Codeberg and JSON patch source support ([b37c7b1](https://github.com/MorpheApp/morphe-desktop/commit/b37c7b1e3c8743147b51884b80eeca5236c7ec90))
+* Add option to keep original APKs for repatching ([#445](https://github.com/MorpheApp/morphe-desktop/issues/445)) ([4c8659b](https://github.com/MorpheApp/morphe-desktop/commit/4c8659b25f9320993c4a405a20dda49399c76cc6))
+* Install patched apps compiled with their baseline profile ([#459](https://github.com/MorpheApp/morphe-desktop/issues/459)) ([5950617](https://github.com/MorpheApp/morphe-desktop/commit/5950617dfff3f286821c068c9d9d416612291b42))
+
+
+### Performance Improvements
+
+* Speed up startup and loading of apps and patch options ([#454](https://github.com/MorpheApp/morphe-desktop/issues/454)) ([9683a7d](https://github.com/MorpheApp/morphe-desktop/commit/9683a7d82fb5b1c9dc010d2228f213bddf7b1481))
+
+# [2.4.0-dev.5](https://github.com/MorpheApp/morphe-desktop/compare/v2.4.0-dev.4...v2.4.0-dev.5) (2026-11-26)
+
+
+### Features
+
+* Add Codeberg and JSON patch source support ([b37c7b1](https://github.com/MorpheApp/morphe-desktop/commit/b37c7b1e3c8743147b51884b80eeca5236c7ec90))
+
+# [2.4.0-dev.4](https://github.com/MorpheApp/morphe-desktop/compare/v2.4.0-dev.3...v2.4.0-dev.4) (2026-11-25)
+
+
+### Bug Fixes
+
+* Unmount root mounted apps with the whole command ([#460](https://github.com/MorpheApp/morphe-desktop/issues/460)) ([547f1f5](https://github.com/MorpheApp/morphe-desktop/commit/547f1f52558b85f850b2890b5760de01e8e5f40b))
+
+
+### Features
+
+* Install patched apps compiled with their baseline profile ([#459](https://github.com/MorpheApp/morphe-desktop/issues/459)) ([5950617](https://github.com/MorpheApp/morphe-desktop/commit/5950617dfff3f286821c068c9d9d416612291b42))
+
+# [2.4.0-dev.3](https://github.com/MorpheApp/morphe-desktop/compare/v2.4.0-dev.2...v2.4.0-dev.3) (2026-11-25)
+
+
+### Bug Fixes
+
+* Update Patcher and ARSCLib dependency ([683899a](https://github.com/MorpheApp/morphe-desktop/commit/683899a9f2bcb531a3998de8ee3396dd6237f720))
+
+# [2.4.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.4.0-dev.1...v2.4.0-dev.2) (2026-11-23)
+
+
+### Bug Fixes
+
+* Correct Strip libs and output naming ([7a59d00](https://github.com/MorpheApp/morphe-desktop/commit/7a59d0060050a2e1fdc816046544b73ce036354c))
+* Hide language subtext when it matches the title ([b5c5ae8](https://github.com/MorpheApp/morphe-desktop/commit/b5c5ae89f657ceed8ad6ad620f0f5383621a2d32))
+* Prevent concurrent writes from corrupting config ([6e0fb6c](https://github.com/MorpheApp/morphe-desktop/commit/6e0fb6c6afb7a0098132e97b41b479c9b4831ce4))
+* Show update badge only when relevant patches are available ([#455](https://github.com/MorpheApp/morphe-desktop/issues/455)) ([4c9a3b8](https://github.com/MorpheApp/morphe-desktop/commit/4c9a3b8f972bf7ac22418258776b25e6f3146508))
+
+# [2.4.0-dev.1](https://github.com/MorpheApp/morphe-desktop/compare/v2.3.0...v2.4.0-dev.1) (2026-11-22)
+
+
+### Bug Fixes
+
+* Stop root mount from keeping the old patched APK ([97be3df](https://github.com/MorpheApp/morphe-desktop/commit/97be3df70f3d90ea6304d09f6494024fbe58e419))
+* Support fractional scaling on X11 and XWayland ([#446](https://github.com/MorpheApp/morphe-desktop/issues/446)) ([edfe717](https://github.com/MorpheApp/morphe-desktop/commit/edfe717d39456e26ffb6e2cd0a18fca2b2b73e8c))
+
+
+### Features
+
+* Add option to keep original APKs for repatching ([#445](https://github.com/MorpheApp/morphe-desktop/issues/445)) ([4c8659b](https://github.com/MorpheApp/morphe-desktop/commit/4c8659b25f9320993c4a405a20dda49399c76cc6))
+
+
+### Performance Improvements
+
+* Speed up startup and loading of apps and patch options ([#454](https://github.com/MorpheApp/morphe-desktop/issues/454)) ([9683a7d](https://github.com/MorpheApp/morphe-desktop/commit/9683a7d82fb5b1c9dc010d2228f213bddf7b1481))
+
 # [2.3.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.2.0...v2.3.0) (2026-11-21)
 
 # [2.3.0-dev.2](https://github.com/MorpheApp/morphe-desktop/compare/v2.3.0-dev.1...v2.3.0-dev.2) (2026-11-16)

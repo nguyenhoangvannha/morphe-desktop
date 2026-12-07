@@ -6,6 +6,7 @@
 package app.morphe.engine.model
 
 import app.morphe.engine.options.PatchOption
+import app.morphe.patcher.apk.ApkFormFactor
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.AvailabilityResolver
 import app.morphe.patcher.patch.FormFactor
@@ -14,6 +15,7 @@ import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.patch.SupportedAbi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
+import java.io.File
 
 /** Metadata for a single patch from a patch bundle. */
 @Serializable
@@ -52,6 +54,45 @@ data class PatchMetadata(
                 (includeExperimental && pkg.experimentalVersions.contains(versionName))
             )
         }
+    }
+}
+
+/**
+ * This patch for the build of [packageName] made for [formFactor]: its entries for the other builds
+ * are cut, and null comes back when none is left, as the patch is then for another build only.
+ */
+fun PatchMetadata.forBuild(packageName: String, formFactor: FormFactor): PatchMetadata? {
+    val kept = compatiblePackages.filter { it.name != packageName || formFactor.isCoveredBy(it.formFactor) }
+    return when {
+        kept.size == compatiblePackages.size -> this
+        kept.none { it.name == packageName } -> null
+        else -> copy(compatiblePackages = kept)
+    }
+}
+
+/** The form factors these patches tell builds of [packageName] apart by, see [ApkFormFactor.narrowing]. */
+fun Iterable<PatchMetadata>.formFactorsOf(packageName: String): Set<FormFactor> =
+    flatMap { it.compatiblePackages }
+        .filter { it.name == packageName }
+        .mapNotNullTo(mutableSetOf()) { it.formFactor }
+
+/**
+ * Whether one source's patches split [packageName] into builds. Each source is asked on its own:
+ * one that never names a form factor still declares [FormFactor.MOBILE], so counting the sources
+ * together would let a TV patch of one strip every patch of a TV-only source that left it out.
+ */
+fun List<PatchMetadata>.splitsBuildsOf(packageName: String): Boolean = formFactorsOf(packageName).size > 1
+
+/**
+ * The patches of each source for the build of [packageName] in [apk], see [forBuild]. Only a source
+ * that splits the app is narrowed, see [splitsBuildsOf], and [apk] is read only when one does.
+ */
+fun Collection<List<PatchMetadata>>.forBuildIn(packageName: String, apk: File): List<List<PatchMetadata>> {
+    val splitting = firstOrNull { it.splitsBuildsOf(packageName) } ?: return toList()
+    val formFactor = ApkFormFactor.narrowing(splitting.formFactorsOf(packageName), apk) ?: return toList()
+    return map { patches ->
+        if (!patches.splitsBuildsOf(packageName)) patches
+        else patches.mapNotNull { it.forBuild(packageName, formFactor) }
     }
 }
 

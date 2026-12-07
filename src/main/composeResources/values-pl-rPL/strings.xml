@@ -16,7 +16,7 @@
     <string name="trust">Zaufaj</string>
     <string name="delete">Usuń</string>
     <string name="disabled_while_patching">Wyłączone podczas modyfikowania</string>
-    <string name="drop_apk_here">Upuść plik APK tutaj</string>
+    <string name="drop_apk_here">Upuść plik(i) APK tutaj</string>
     <string name="release_to_drop">Puść, aby upuścić</string>
     <string name="click_to_browse">lub kliknij, aby przeglądać</string>
     <string name="error_could_not_load_patches">Nie udało się wczytać żadnych modyfikacji</string>
@@ -33,6 +33,10 @@
     <string name="device_default">urządzenie</string>
     <string name="unknown">Nieznane</string>
     <string name="installing">Instalowanie…</string>
+    <string name="installed">Zainstalowano</string>
+    <string name="patched">Zmodyfikowano</string>
+    <string name="root_mount">Montowanie z rootem</string>
+    <string name="change_apk">Zmień plik APK</string>
     <string name="folder">Folder</string>
     <string name="customize">Dostosuj</string>
     <string name="customize_card_description">Dostosuj kartę</string>
@@ -40,7 +44,7 @@
     <string name="select_image">Wybierz obraz</string>
     <string name="select_file">Wybierz plik</string>
     <string name="failed">Nie powiodło się</string>
-    <string name="copy">Kopiuj</string>
+    <string name="copy">Skopiuj</string>
     <string name="copied">Skopiowano</string>
     <string name="click_to_copy">Kliknij, aby skopiować</string>
     <string name="enable_adb_button">Włącz ADB</string>
@@ -188,7 +192,6 @@
     <string name="home_apk_info_size_label">Rozmiar</string>
     <string name="home_apk_info_value_api">API %1$d</string>
     <string name="home_apk_info_from_label">Źródło</string>
-    <string name="home_stage_change_apk">Zmień plik APK</string>
     <string name="home_stage_continue">Kontynuuj</string>
     <string name="home_stage_patch">Modyfikuj</string>
     <string name="home_stage_analyzing_title">Analizowanie</string>
@@ -198,7 +201,8 @@
     <string name="home_dialog_uninstall_button">Odinstaluj</string>
     <string name="home_dialog_continue_anyway">Kontynuuj mimo to</string>
     <string name="home_dialog_forget_title">Zapomnieć %1$s?</string>
-    <string name="home_dialog_forget_message">Spowoduje to usunięcie %1$s z historii zmodyfikowanych aplikacji. Nie narusza to żadnych plików, ponowne zmodyfikowanie aplikacji przywróci ją na listę</string>
+    <string name="home_dialog_forget_message">Spowoduje to usunięcie %1$s z historii zmodyfikowanych aplikacji. Zmodyfikowany plik APK pozostaje na dysku, a ponowne zmodyfikowanie aplikacji doda ją z powrotem</string>
+    <string name="home_dialog_also_delete_original">Usuń również zachowany oryginalny plik APK</string>
     <string name="home_dialog_uninstall_title">Odinstalować %1$s?</string>
     <string name="home_dialog_uninstall_message">Spowoduje to usunięcie %1$s z podłączonego urządzenia. Zmodyfikowany plik APK na dysku oraz historia zostaną zachowane, chyba że poniżej zaznaczysz inaczej</string>
     <string name="home_dialog_uninstall_also_forget">Usuń również z Twoich aplikacji</string>
@@ -221,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Wczytywanie nie powiodło się</string>
     <string name="home_list_no_supported_apps">Brak obsługiwanych aplikacji</string>
-    <string name="home_list_no_apps_match">Brak aplikacji pasujących do \"%1$s\"</string>
+    <string name="home_list_no_apps_match">Brak aplikacji pasujących do "%1$s"</string>
     <string name="home_sort_recommended">Zalecane</string>
     <string name="home_sort_recommended_desc">Najpierw zmodyfikowane aplikacje, potem zainstalowane, a następnie według nazwy</string>
     <string name="home_sort_name_asc">Nazwa (A do Z)</string>
@@ -233,7 +237,6 @@
     <string name="home_sort_recently_patched">Ostatnio zmodyfikowane</string>
     <string name="home_sort_recently_patched_desc">Najpierw ostatnio zmodyfikowane</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_your_apps_status_patched">Zmodyfikowano</string>
     <string name="home_filter_all_apps">Wszystkie aplikacje</string>
     <string name="home_filter_your_apps">Twoje aplikacje</string>
     <string name="home_banner_view">Wyświetl</string>
@@ -290,7 +293,7 @@
     <string name="home_date_days_ago">%1$d d. temu</string>
     <string name="home_your_apps_empty_title">Brak zmodyfikowanych aplikacji</string>
     <string name="home_your_apps_empty_subtitle">Zmodyfikuj aplikację, a pojawi się tutaj</string>
-    <string name="home_your_apps_no_matches_subtitle">Nic nie pasuje do \"%1$s\"</string>
+    <string name="home_your_apps_no_matches_subtitle">Nic nie pasuje do "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Błąd</string>
     <string name="patches_title_select_bundle_version">Wybierz wersję pakietu</string>
@@ -325,7 +328,7 @@
     <string name="patch_selection_icon_none">Nie ustawiono własnej ikony</string>
     <string name="patch_selection_icon_dialog_delete_title">Usunąć własną ikonę?</string>
     <string name="patch_selection_icon_dialog_delete_message">Spowoduje to wyczyszczenie ikony i usunięcie jej zapisanego projektu oraz wygenerowanych plików. Tej operacji nie można cofnąć</string>
-    <string name="patch_selection_custom_icon_hint">Nie musisz tworzyć tego folderu samodzielnie! Kliknij \"Zaprojektuj/Edytuj ikonę\", aby stworzyć ją w Studiu ikon, lub zaimportuj z Menedżera.</string>
+    <string name="patch_selection_custom_icon_hint">Nie musisz tworzyć tego folderu samodzielnie! Kliknij "Zaprojektuj/Edytuj ikonę", aby stworzyć ją w Studiu ikon, lub zaimportuj z Menedżera.</string>
     <string name="patch_selection_option_enabled">Włączone</string>
     <string name="patch_selection_option_disabled">Wyłączone</string>
     <string name="patch_selection_mode_your_defaults">Twoje domyślne</string>
@@ -372,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Pakiety modyfikacji</string>
     <string name="patch_selection_run_info_no_bundles">Nie odnaleziono pakietów</string>
     <string name="patch_selection_run_info_dev_group">Opcje programisty</string>
-    <string name="patch_selection_run_info_bytecode_mode">Tryb kodu bajtowego: %1$s</string>
     <string name="patch_selection_run_info_validate">Walidacja sygnatur: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Weryfikacja Android SDK: %1$s</string>
     <string name="patch_selection_group_universal">Uniwersalne</string>
@@ -430,7 +432,6 @@
     <string name="result_adb_updating_on_device">Aktualizowanie na %1$s…</string>
     <string name="result_adb_update_successful">Aktualizacja zakończona pomyślnie!</string>
     <string name="result_adb_install_successful">Instalacja zakończona pomyślnie!</string>
-    <string name="result_adb_badge_root_mount">Montowanie z rootem</string>
     <string name="result_adb_mount_button">Zamontuj na %1$s</string>
     <string name="result_adb_mounting_on_device">Montowanie na %1$s…</string>
     <string name="result_adb_mount_successful">Zamontowano pomyślnie!</string>
@@ -461,6 +462,83 @@
     <string name="result_cleanup_freed">Zwolniono %1$s</string>
     <string name="result_adb_disabled_title">ADB jest wyłączone. Instalacja na urządzeniu jest niedostępna</string>
     <string name="result_adb_disabled_subtitle">Włącz ADB w Ustawieniach, aby przesyłać zmodyfikowane pliki APK bezpośrednio</string>
+    <!-- Batch Patching -->
+    <string name="batch_patch_title">Modyfikowanie grupowe</string>
+    <string name="batch_patch_preparing">Przygotowywanie kolejki grupowej…</string>
+    <string name="batch_patch_inspecting_apks">Sprawdzanie plików APK (%1$d z %2$d)…</string>
+    <string name="batch_patch_preparing_next">Przygotowywanie następnej aplikacji…</string>
+    <string name="batch_patch_subtitle_running">Modyfikowanie %1$d z %2$d · %3$s</string>
+    <string name="batch_patch_subtitle_finished">Zmodyfikowano: %1$d · Błędy: %2$d · Pominięto: %3$d</string>
+    <string name="batch_patch_subtitle_stopped">Zatrzymano · Zmodyfikowano: %1$d · Błędy: %2$d</string>
+    <string name="batch_patch_policy_install_title">Zainstaluj po zakończeniu</string>
+    <string name="batch_patch_policy_install_desc">Automatycznie instaluj zmodyfikowane aplikacje na wybranym urządzeniu ADB po zakończeniu modyfikowania</string>
+    <string name="batch_patch_policy_mount_title">Zamontuj po zakończeniu</string>
+    <string name="batch_patch_policy_mount_desc">Automatycznie montuj zmodyfikowane aplikacje na wybranym urządzeniu ADB po zakończeniu modyfikowania</string>
+    <string name="batch_patch_policy_mixed_title">Zainstaluj i zamontuj po zakończeniu</string>
+    <string name="batch_patch_policy_mixed_desc">Automatycznie instaluj lub montuj zmodyfikowane aplikacje na wybranym urządzeniu ADB po zakończeniu modyfikowania</string>
+    <string name="batch_patch_policy_target_device">Urządzenie docelowe: %1$s</string>
+    <string name="batch_patch_multi_source_warning_title">Połączono wiele źródeł modyfikacji</string>
+    <string name="batch_patch_multi_source_warning">Niektóre aplikacje w kolejce łączą modyfikacje z wielu włączonych źródeł. Przejrzyj wybór dla każdej aplikacji, jeśli wystąpią nieoczekiwane konflikty</string>
+    <string name="batch_patch_summary_saved_hint">Zmodyfikowane pliki APK zostały zapisane w folderze wyjściowym i są gotowe do instalacji</string>
+    <string name="batch_patch_action_start">Rozpocznij modyfikowanie (%1$d)</string>
+    <string name="batch_patch_action_add_apks">Dodaj pliki APK</string>
+    <string name="batch_patch_action_done">Gotowe</string>
+    <string name="batch_patch_action_stop">Zatrzymaj</string>
+    <string name="batch_patch_action_retry_unfinished">Ponów nieukończone</string>
+    <string name="batch_patch_action_install_all">Zainstaluj wszystkie (%1$d)</string>
+    <string name="batch_patch_action_installing_progress">Instalowanie %1$d z %2$d…</string>
+    <string name="batch_patch_action_attach_apk">Dołącz plik APK</string>
+    <string name="batch_patch_action_download_apk">Pobierz plik APK</string>
+    <string name="batch_patch_action_edit_patches">Edytuj modyfikacje</string>
+    <string name="batch_patch_action_choose_source">Źródło</string>
+    <string name="batch_patch_action_force_version">Wymuś wersję</string>
+    <string name="batch_patch_action_exclude">Wyklucz</string>
+    <string name="batch_patch_action_include">Uwzględnij</string>
+    <string name="batch_patch_action_install">Zainstaluj</string>
+    <string name="batch_patch_action_mount">Zamontuj</string>
+    <string name="batch_patch_action_view_error">Pokaż błąd</string>
+    <string name="batch_patch_action_save_selection">Zapisz wybór (%1$d)</string>
+    <string name="batch_patch_state_needs_apk">Wymagany plik APK</string>
+    <string name="batch_patch_state_no_patches">Brak modyfikacji</string>
+    <string name="batch_patch_state_no_selection">Nie wybrano żadnych modyfikacji</string>
+    <string name="batch_patch_state_excluded">Wykluczono</string>
+    <string name="batch_patch_state_running">Modyfikowanie…</string>
+    <string name="batch_patch_state_cancelled">Anulowano</string>
+    <string name="batch_patch_badge_forced">Wymuszona</string>
+    <string name="batch_patch_badge_newer_version">dostępna v%1$s</string>
+    <string name="batch_patch_badge_install_failed">Instalacja nie powiodła się</string>
+    <string name="batch_patch_source_saved">Zapisany oryginał</string>
+    <string name="batch_patch_source_attached">Dołączony plik</string>
+    <string name="batch_patch_detail_wrong_package">Dołączony plik APK jest dla %1$s zamiast %2$s</string>
+    <string name="batch_patch_detail_needs_apk">Nie znaleziono lokalnego pliku APK. Dołącz lub pobierz obsługiwany plik APK</string>
+    <string name="batch_patch_detail_version_mismatch">Wersja %1$s nie jest oficjalnie obsługiwana przez włączone modyfikacje</string>
+    <string name="batch_patch_detail_no_patches">Żadne włączone źródło modyfikacji nie obsługuje tej aplikacji</string>
+    <string name="batch_patch_detail_no_selection">Nie wybrano żadnych modyfikacji dla tej aplikacji</string>
+    <string name="batch_patch_detail_failed_patch">Błąd modyfikacji: %1$s</string>
+    <string name="batch_patch_dialog_stop_title">Zatrzymać modyfikowanie grupowe?</string>
+    <string name="batch_patch_dialog_stop_message">Aktualnie modyfikowana aplikacja zostanie anulowana, a pozostałe aplikacje w kolejce zostaną pominięte. Już zmodyfikowane aplikacje zostaną zachowane</string>
+    <string name="batch_patch_dialog_stop_confirm">Zatrzymaj kolejkę</string>
+    <string name="batch_patch_dialog_leave_title">Zachować kolejkę grupową na później?</string>
+    <string name="batch_patch_dialog_leave_message">Możesz zachować tę kolejkę, aby dodać więcej aplikacji i uruchomić ją później, lub wyczyścić ją teraz</string>
+    <string name="batch_patch_dialog_leave_keep">Zachowaj kolejkę</string>
+    <string name="batch_patch_dialog_leave_clear">Wyczyść kolejkę</string>
+    <string name="batch_patch_dialog_clear_title">Wyczyścić kolejkę grupową?</string>
+    <string name="batch_patch_dialog_clear_message">Usunąć wszystkie aplikacje z bieżącej kolejki grupowej?</string>
+    <string name="batch_patch_dialog_error_title">Błąd modyfikacji · %1$s</string>
+    <string name="batch_patch_dialog_source_title">Wybierz źródło modyfikacji · %1$s</string>
+    <string name="batch_patch_drop_hint">Upuść pliki APK, aby je dołączyć lub dodać do kolejki grupowej</string>
+    <string name="batch_patch_already_running">Modyfikowanie grupowe jest już uruchomione. Otwórz ekran kolejki, aby sprawdzić postęp</string>
+    <string name="batch_home_banner_running_title">Trwa modyfikowanie grupowe</string>
+    <string name="batch_home_banner_finished_title">Zakończono modyfikowanie grupowe</string>
+    <string name="batch_home_banner_stopped_title">Zatrzymano modyfikowanie grupowe</string>
+    <string name="batch_home_banner_queued_title">Zapisano kolejkę grupową</string>
+    <string name="batch_home_banner_open_queue">Otwórz kolejkę</string>
+    <string name="batch_home_updates_patch_all">Zmodyfikuj wszystkie</string>
+    <string name="batch_home_multiselect_toggle">Zaznacz</string>
+    <string name="batch_home_multiselect_select_all">Zaznacz wszystkie</string>
+    <string name="batch_home_multiselect_deselect_all">Odznacz wszystkie</string>
+    <string name="batch_home_multiselect_patch">Zmodyfikuj zaznaczone (%1$d)</string>
+    <string name="batch_home_multiselect_add">Dodaj do kolejki (%1$d)</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Studio ikon</string>
     <string name="icon_studio_shape_circle">Koło</string>
@@ -555,7 +633,7 @@
     <string name="source_card_version">Wersja</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Przypięte</string>
-    <string name="source_card_pinned_tip">Przypięto w sekcji \"Wszystkie wersje\"</string>
+    <string name="source_card_pinned_tip">Przypięto w sekcji "Wszystkie wersje"</string>
     <string name="source_card_cached">Z pamięci podręcznej</string>
     <string name="source_card_cached_tip">Nie udało się połączyć z tym źródłem. Użyto pobranej kopii</string>
     <string name="source_card_patches">Modyfikacje</string>
@@ -568,6 +646,7 @@
     <string name="source_card_updates_manual">Ręczne (zastąp plik)</string>
     <string name="source_card_loads_newest">Najnowszy plik .mpp w folderze</string>
     <string name="source_card_loads_pr">Najnowsza kompilacja z pull requesta</string>
+    <string name="source_card_loads_json">Z manifestu JSON</string>
     <string name="source_card_disabled">To źródło jest wyłączone. Włącz je, aby wczytać modyfikacje</string>
     <string name="source_card_disabled_tag">Wyłączone</string>
     <string name="source_card_last_enabled">Co najmniej jedno źródło musi pozostać włączone</string>
@@ -581,6 +660,7 @@
     <string name="source_card_show_in_folder">Pokaż w folderze</string>
     <string name="source_card_more_description">Więcej akcji</string>
     <string name="source_card_browse_patches">Przeglądaj modyfikacje</string>
+    <string name="source_card_report_issue">Zgłoś problem</string>
     <string name="source_card_priority">Priorytet %1$d</string>
     <string name="source_card_open_link">Otwórz %1$s w przeglądarce</string>
     <string name="source_card_enable_description">Włącz %1$s</string>
@@ -630,10 +710,12 @@
     <string name="patch_source_dialog_kind_local">Lokalne</string>
     <string name="patch_source_dialog_valid_github">Repozytorium GitHub</string>
     <string name="patch_source_dialog_valid_gitlab">Repozytorium GitLab</string>
+    <string name="patch_source_dialog_valid_codeberg">Repozytorium Codeberg</string>
+    <string name="patch_source_dialog_valid_json">Pakiet modyfikacji JSON</string>
     <string name="patch_source_dialog_valid_pr">Pull request #%1$s w %2$s. Zawsze używa najnowszej kompilacji z tego PR</string>
     <string name="patch_source_dialog_builtin_note">To jest wbudowane źródło modyfikacji. Jego nazwy ani lokalizacji nie można zmienić. Przełączaj między wersją stabilną a przedpremierową na jego karcie</string>
     <!-- Signing Key Trust Dialog -->
-    <string name="sources_signing_key_changed_named">Nie zaktualizowano źródła \"%1$s\", ponieważ jego najnowsze wydanie nie zostało podpisane używanym wcześniej kluczem</string>
+    <string name="sources_signing_key_changed_named">Nie zaktualizowano źródła "%1$s", ponieważ jego najnowsze wydanie nie zostało podpisane używanym wcześniej kluczem</string>
     <string name="sources_signing_key_new">Nowy klucz</string>
     <string name="sources_signing_key_trust_message">Najnowsze wydanie jest podpisane innym kluczem. Programista zmienił swój klucz lub wydanie opublikował ktoś inny. Zaufaj mu tylko wtedy, gdy programista poinformował o nowym kluczu</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnowsze wydanie nie jest podpisane. Programista przestał podpisywać wydania lub opublikował je ktoś inny. Zaufaj mu tylko wtedy, gdy programista o tym poinformował</string>
@@ -643,17 +725,19 @@
     <string name="patch_source_dialog_local_file_label">Lokalny plik</string>
     <string name="patch_source_dialog_name_label">Nazwa</string>
     <string name="patch_source_dialog_name_placeholder">Moje własne modyfikacje</string>
-    <string name="patch_source_dialog_repo_url_label">Adres repozytorium</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/uzytkownik/repo lub gitlab.com/uzytkownik/repo</string>
-    <string name="patch_source_dialog_repo_hint">Obsługuje linki z GitHub, GitLab lub morphe.software/add-source</string>
+    <string name="patch_source_dialog_repo_url_label">Adres źródła</string>
+    <string name="patch_source_dialog_repo_placeholder">github.com/właściciel/repo lub przykład.pl/patches-bundle.json</string>
+    <string name="patch_source_dialog_repo_hint">Obsługuje linki GitHub, GitLab, Codeberg, adresy .json lub linki morphe.software/add-source</string>
     <string name="patch_source_dialog_error_name_required">Nazwa jest wymagana</string>
-    <string name="patch_source_dialog_error_invalid_url">Wprowadź prawidłowy adres GitHub lub GitLab</string>
+    <string name="patch_source_dialog_error_invalid_url">Wprowadź prawidłowy adres GitHub, GitLab, Codeberg lub .json</string>
     <string name="patch_source_dialog_error_invalid_file">Wybierz prawidłowy plik .mpp</string>
     <string name="patch_source_dialog_add_button">Dodaj</string>
     <string name="patch_source_dialog_edit_title">Edytuj źródło</string>
     <string name="patch_source_dialog_type_github_repo">Repozytorium GitHub</string>
     <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
     <string name="patch_source_dialog_type_gitlab_repo">Repozytorium GitLab</string>
+    <string name="patch_source_dialog_type_codeberg_repo">Repozytorium Codeberg</string>
+    <string name="patch_source_dialog_type_json_bundle">Pakiet modyfikacji JSON</string>
     <string name="patch_source_dialog_mpp_or_folder_label">Plik .mpp lub folder</string>
     <string name="patch_source_dialog_mpp_label">Plik .mpp</string>
     <string name="patch_source_dialog_path_placeholder_dev">Ścieżka do pliku .mpp lub folderu</string>
@@ -694,6 +778,19 @@
     <string name="update_banner_from_version">z v%1$s</string>
     <string name="update_banner_later_button">Później</string>
     <string name="update_banner_skip_button">Pomiń v%1$s</string>
+    <string name="update_banner_downloading">Pobieranie aktualizacji · v%1$s</string>
+    <string name="update_banner_verifying">Weryfikowanie aktualizacji · v%1$s</string>
+    <string name="update_banner_verifying_subtitle">Sprawdzanie pobranego pakietu…</string>
+    <string name="update_banner_ready">Aktualizacja gotowa · v%1$s</string>
+    <string name="update_banner_ready_subtitle">Uruchom ponownie Morphe Desktop, aby zakończyć aktualizację</string>
+    <string name="update_banner_ready_patching_subtitle">Zakończ modyfikowanie przed ponownym uruchomieniem</string>
+    <string name="update_banner_applying">Instalowanie aktualizacji · v%1$s</string>
+    <string name="update_banner_applying_subtitle">Ponowne uruchamianie Morphe Desktop…</string>
+    <string name="update_banner_failed">Błąd aktualizacji</string>
+    <string name="update_banner_restart_button">Uruchom ponownie teraz</string>
+    <string name="update_banner_open_releases">Otwórz wydania</string>
+    <string name="update_banner_homebrew_hint">Zarządzane przez Homebrew · uruchom brew upgrade morphe</string>
+    <string name="update_banner_progress_size">%1$s / %2$s</string>
     <string name="home_updating_sources">Aktualizowanie źródeł…</string>
     <string name="home_update_success">Aktualizacja źródeł zakończona</string>
     <string name="home_update_success_subtitle">Źródła są aktualne</string>
@@ -753,7 +850,7 @@
     <string name="settings_app_cards_color_all_desc">Karty dostosowane indywidualnie zachowają swój własny kolor</string>
     <string name="settings_toggle_app_icons_label">Ikony aplikacji</string>
     <string name="settings_toggle_app_icons_desc">Wyświetla ikonę każdej aplikacji wypakowaną z lokalnych plików APK lub podłączonego urządzenia</string>
-    <string name="settings_appearance_more_apps_card">Karta \"Więcej aplikacji\"</string>
+    <string name="settings_appearance_more_apps_card">Karta "Więcej aplikacji"</string>
     <string name="settings_appearance_more_apps_card_description">Wyświetla kartę pod listą aplikacji, prowadzącą do modyfikacji społeczności</string>
     <string name="settings_section_effects">Efekty</string>
     <string name="settings_appearance_background_animation">Animacja tła</string>
@@ -782,11 +879,6 @@
     <string name="settings_section_strip_libs">Usuwanie bibliotek</string>
     <string name="settings_toggle_developer_options_label">Opcje programisty</string>
     <string name="settings_toggle_developer_options_desc">Dla twórców modyfikacji. Odblokowuje zestaw opcji ułatwiających budowanie i testowanie modyfikacji (pełna lista w dokumentacji). Na ten moment pozwala wskazać folder jako źródło lokalne, aby Morphe zawsze wczytywało z niego najnowszy plik .mpp</string>
-    <string name="settings_dev_bytecode_mode_label">Tryb kodu bajtowego</string>
-    <string name="settings_dev_bytecode_mode_desc">Tryb przekształcania stosowany do kodu bajtowego DEX podczas modyfikowania</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Szybki</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Bezpieczny</string>
-    <string name="settings_dev_bytecode_mode_full">Pełny</string>
     <string name="settings_dev_validate_label">Walidacja sygnatur</string>
     <string name="settings_dev_validate_desc">Sprawdzaj, czy każde wywołanie match() pasuje tylko do jednej metody (wolniejsze modyfikowanie, przeznaczone do testowania modyfikacji)</string>
     <string name="settings_dev_verify_sdk_label">Weryfikacja Android SDK</string>
@@ -807,8 +899,22 @@
     <string name="settings_output_folder_default">Folder pliku APK (domyślnie)</string>
     <string name="settings_output_folder_picker_title">Wybierz folder wyjściowy</string>
     <string name="settings_output_folder_not_found">Nie znaleziono folderu, zostanie utworzony przy następnym modyfikowaniu</string>
+    <string name="settings_section_original_apks">Oryginalne pliki APK</string>
+    <string name="settings_original_apks_mode_label">Zachowaj oryginalne pliki APK</string>
+    <string name="settings_original_apks_mode_copy">Skopiuj</string>
+    <string name="settings_original_apks_mode_move">Przenieś</string>
+    <string name="settings_original_apks_mode_desc_copy">Kopiuje oryginalny plik APK każdej aplikacji po zmodyfikowaniu, aby można było zmodyfikować ją ponownie później. Zachowywana jest tylko najnowsza wersja każdej aplikacji</string>
+    <string name="settings_original_apks_mode_desc_move">Przenosi oryginalny plik APK każdej aplikacji po zmodyfikowaniu, usuwając go z pierwotnej lokalizacji. Zachowywana jest tylko najnowsza wersja każdej aplikacji</string>
+    <string name="settings_original_apks_mode_desc_off">Oryginalne pliki APK nie są zachowywane. Ponowne zmodyfikowanie wymaga, aby wybrany plik APK nadal znajdował się w tym samym miejscu</string>
+    <string name="settings_original_apks_kept_title">Zachowane oryginalne pliki APK</string>
+    <string name="settings_original_apks_open_button">Otwórz folder</string>
+    <string name="settings_original_apks_confirm_title">Usunąć zachowane oryginalne pliki APK?</string>
+    <string name="settings_original_apks_confirm_message">Spowoduje to usunięcie każdego oryginalnego pliku APK zachowanego przez Morphe. Ponowne zmodyfikowanie aplikacji będzie znów wymagać jej pliku APK</string>
+    <string name="settings_section_adb_install">ADB i instalacja</string>
     <string name="settings_toggle_auto_start_adb_label">Automatyczne uruchamianie ADB</string>
     <string name="settings_toggle_auto_start_adb_desc">Uruchamia demona ADB przy starcie aplikacji, aby monitorować podłączone urządzenia. Gdy funkcja jest wyłączona, Morphe nigdy nie uruchamia serwera, a opcje instalacji i przesyłania są niedostępne</string>
+    <string name="settings_toggle_auto_install_label">Autoinstalacja po modyfikacji</string>
+    <string name="settings_toggle_auto_install_desc">Automatycznie instaluj lub montuj zmodyfikowane aplikacje na wybranym urządzeniu ADB po zakończeniu modyfikowania</string>
     <string name="settings_section_storage">Pamięć wewnętrzna i podręczna</string>
     <string name="settings_cache_clear_all_title">Wyczyść całą pamięć podręczną</string>
     <string name="settings_cache_category_patches">Modyfikacje</string>
@@ -881,8 +987,8 @@
     <string name="settings_cert_info_sha256">Odcisk SHA-256</string>
     <string name="settings_cert_info_sha1">Odcisk SHA-1</string>
     <string name="settings_cert_info_could_not_read">Nie udało się odczytać magazynu kluczy. Sprawdź hasło i alias</string>
-    <string name="settings_cert_warning_alias_not_found">Nie znaleziono aliasu \"%1$s\" w magazynie kluczy</string>
-    <string name="settings_cert_warning_key_password_incorrect">Hasło klucza jest nieprawidłowe dla aliasu \"%1$s\"</string>
+    <string name="settings_cert_warning_alias_not_found">Nie znaleziono aliasu "%1$s" w magazynie kluczy</string>
+    <string name="settings_cert_warning_key_password_incorrect">Hasło klucza jest nieprawidłowe dla aliasu "%1$s"</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Logi środowiska zmodyfikowanej aplikacji</string>
     <string name="settings_runtime_logs_desc">Pobieraj logi z telefonu, gdy zmodyfikowana aplikacja zawiesi się lub nie działa prawidłowo. Wyczyść je przed odtworzeniem błędu, a następnie zapisz przefiltrowany wynik, aby dołączyć go do zgłoszenia błędu</string>
@@ -901,7 +1007,7 @@
     <string name="settings_github_pat_label">Osobisty token dostępu</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
-    <string name="about_version_patcher_library">Modyfikator v%1$s · Biblioteka v%2$s</string>
+    <string name="about_version_patcher">Modyfikator v%1$s</string>
     <string name="about_update_available">Dostępna aktualizacja: %1$s</string>
     <string name="about_up_to_date">Aktualny</string>
     <string name="about_links">Oficjalne linki</string>
@@ -911,7 +1017,7 @@
     <string name="contributors_ranking">Ranking według wkładu</string>
     <string name="contributors_all_time">Cały okres</string>
     <string name="contributors_6_months">Ostatnie 6 miesięcy</string>
-    <string name="contributors_3_months">Ostatnie 3 miesięcy</string>
+    <string name="contributors_3_months">Ostatnie 3 miesiące</string>
     <string name="credits_prior_development">Poprzedni twórcy</string>
     <string name="supporters">Wspierający</string>
     <string name="supporters_description">Darczyńcy na Open Collective</string>
@@ -919,7 +1025,6 @@
     <string name="people_more">Oraz %1$s więcej</string>
     <string name="people_unavailable">Nie udało się wczytać listy</string>
     <!-- Changelog Dialog -->
-    <string name="changelog_badge_installed">Zainstalowano</string>
     <string name="changelog_badge_latest">Najnowsza</string>
     <string name="changelog_badge_prerelease">Przedpremierowa</string>
     <string name="changelog_date_today">Dzisiaj</string>

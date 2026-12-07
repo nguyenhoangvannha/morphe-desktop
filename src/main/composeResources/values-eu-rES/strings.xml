@@ -16,7 +16,7 @@
     <string name="trust">Konfiantza</string>
     <string name="delete">Ezabatu</string>
     <string name="disabled_while_patching">Patching egiten ari den bitartean desaktibatuta</string>
-    <string name="drop_apk_here">Utzi APK hemen</string>
+    <string name="drop_apk_here">Utzi APK(ak) hemen thanked</string>
     <string name="release_to_drop">Askatu jartzeko</string>
     <string name="click_to_browse">edo klikatu arakatzeko</string>
     <string name="error_could_not_load_patches">Ezin izan da patchik kargatu</string>
@@ -33,6 +33,10 @@
     <string name="device_default">gailua</string>
     <string name="unknown">Ezezaguna</string>
     <string name="installing">Instalatzen…</string>
+    <string name="installed">Instalatuta</string>
+    <string name="patched">Patchatuta</string>
+    <string name="root_mount">Root muntaketa</string>
+    <string name="change_apk">APK alda</string>
     <string name="folder">Karpeta</string>
     <string name="customize">Pertsonalizatu</string>
     <string name="customize_card_description">Pertsonalizatu txartela</string>
@@ -188,7 +192,6 @@
     <string name="home_apk_info_size_label">Tamaina</string>
     <string name="home_apk_info_value_api">API %1$d</string>
     <string name="home_apk_info_from_label">Nondik</string>
-    <string name="home_stage_change_apk">Aldatu APK</string>
     <string name="home_stage_continue">Jarraitu</string>
     <string name="home_stage_patch">Patch</string>
     <string name="home_stage_analyzing_title">Aztertzen</string>
@@ -198,7 +201,8 @@
     <string name="home_dialog_uninstall_button">Desinstalatu</string>
     <string name="home_dialog_continue_anyway">Jarraitu hala ere</string>
     <string name="home_dialog_forget_title">%1$s ahaztu?</string>
-    <string name="home_dialog_forget_message">Honek %1$s kentzen du patched aplikazioen historiatik. Ez du fitxategirik ukitzen: aplikazioa berriro patchatzean itzuliko da</string>
+    <string name="home_dialog_forget_message">Honek %1$s kentzen du patched aplikazioen historiatik. Patched APKa diskuan geratzen da; aplikazioa berriro patchatzean berriz gehitu egingo da</string>
+    <string name="home_dialog_also_delete_original">Ezabatu ere gordetako jatorrizko APKa</string>
     <string name="home_dialog_uninstall_title">%1$s desinstalatu?</string>
     <string name="home_dialog_uninstall_message">Honek %1$s kentzen du konektatutako gailutik. Diskoko patched APKa eta historia gordeko dira, beheko aukeraren bat hautatzen ez baduzu</string>
     <string name="home_dialog_uninstall_also_forget">Ezabatu ere zure aplikazioetatik</string>
@@ -221,7 +225,7 @@
     <!-- Home Screen - SupportedAppsListPane -->
     <string name="home_list_load_failed">Kargatzeak huts egin du</string>
     <string name="home_list_no_supported_apps">Onartutako aplikaziorik ez</string>
-    <string name="home_list_no_apps_match">Ez dago \"%1$s\" bat datorren aplikaziorik</string>
+    <string name="home_list_no_apps_match">Ez dago "%1$s" bat datorren aplikaziorik</string>
     <string name="home_sort_recommended">Gomendatuak</string>
     <string name="home_sort_recommended_desc">Lehenik patchatutako aplikazioak, gero instalatutakoak, eta ondoren izenaren arabera</string>
     <string name="home_sort_name_asc">Izena (A-tik Z-ra)</string>
@@ -233,7 +237,6 @@
     <string name="home_sort_recently_patched">Berriki patchatuak</string>
     <string name="home_sort_recently_patched_desc">Berriena patchatu dena lehenik</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_your_apps_status_patched">Patchatuta</string>
     <string name="home_filter_all_apps">Aplikazio guztiak</string>
     <string name="home_filter_your_apps">Zure aplikazioak</string>
     <string name="home_banner_view">Ikusi</string>
@@ -290,7 +293,7 @@
     <string name="home_date_days_ago">duela %1$d egun</string>
     <string name="home_your_apps_empty_title">Oraindik ez da aplikaziorik patchatuta</string>
     <string name="home_your_apps_empty_subtitle">Patchatu aplikazio bat eta hemen agertuko da</string>
-    <string name="home_your_apps_no_matches_subtitle">Ezer ez dakar \"%1$s\"-rekin bat</string>
+    <string name="home_your_apps_no_matches_subtitle">Ezer ez dakar "%1$s"-rekin bat</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Errorea</string>
     <string name="patches_title_select_bundle_version">Aukeratu bundle bertsioa</string>
@@ -372,7 +375,6 @@
     <string name="patch_selection_run_info_bundles_group">Patch-bundleak</string>
     <string name="patch_selection_run_info_no_bundles">Ez da bundlerik ebatzi</string>
     <string name="patch_selection_run_info_dev_group">Garatzaileen aukerak</string>
-    <string name="patch_selection_run_info_bytecode_mode">Bytecode modua: %1$s</string>
     <string name="patch_selection_run_info_validate">Hatz-marken balidazioa: %1$s</string>
     <string name="patch_selection_run_info_verify_sdk">Android SDK egiaztapena: %1$s</string>
     <string name="patch_selection_group_universal">Unibertsala</string>
@@ -430,7 +432,6 @@
     <string name="result_adb_updating_on_device">Eguneratzen %1$s-ean...</string>
     <string name="result_adb_update_successful">Eguneratzea arrakastetsua izan da!</string>
     <string name="result_adb_install_successful">Instalazioa arrakastetsua!</string>
-    <string name="result_adb_badge_root_mount">Root muntaketa</string>
     <string name="result_adb_mount_button">Mendu %1$s-en</string>
     <string name="result_adb_mounting_on_device">%1$s-en mountatzen…</string>
     <string name="result_adb_mount_successful">Muntatzea ongi egin da!</string>
@@ -461,6 +462,83 @@
     <string name="result_cleanup_freed">%1$s askatu da</string>
     <string name="result_adb_disabled_title">ADB desaktibatuta dago. Gailuan instalatzea desaktibatuta dago</string>
     <string name="result_adb_disabled_subtitle">Gaitu ADB Ezarpenak atalean patchatutako APKak zuzenean bidaltzeko</string>
+    <!-- Batch Patching -->
+    <string name="batch_patch_title">Patch masiboa</string>
+    <string name="batch_patch_preparing">Batch-ilara prestatzen...</string>
+    <string name="batch_patch_inspecting_apks">APK-ak aztertzen (%1$d / %2$d)…</string>
+    <string name="batch_patch_preparing_next">Hurrengo aplikazioa prestatzen...</string>
+    <string name="batch_patch_subtitle_running">%1$d / %2$d patchatzen · %3$s</string>
+    <string name="batch_patch_subtitle_finished">%1$d patchingatuta · %2$d huts egin ditu · %3$d saltatu ditu</string>
+    <string name="batch_patch_subtitle_stopped">Gelditu da · %1$d patchingatuta · %2$d huts egin ditu</string>
+    <string name="batch_patch_policy_install_title">Instalatu amaitutakoan</string>
+    <string name="batch_patch_policy_install_desc">Patching prozesua amaitu ondoren, patchingatutako aplikazioak automatikoki instalatu aukeratutako ADB gailuan</string>
+    <string name="batch_patch_policy_mount_title">Montatu amaitutakoan</string>
+    <string name="batch_patch_policy_mount_desc">Patching prozesua amaitu ondoren, patchingatutako aplikazioak automatikoki root-montatu aukeratutako ADB gailuan</string>
+    <string name="batch_patch_policy_mixed_title">Instalatu &amp; montatu amaitutakoan</string>
+    <string name="batch_patch_policy_mixed_desc">Patching prozesua amaitu ondoren, patchingatutako aplikazioak automatikoki instalatu edo root-montatu aukeratutako ADB gailuan</string>
+    <string name="batch_patch_policy_target_device">Heren gailua: %1$s</string>
+    <string name="batch_patch_multi_source_warning_title">Patch-iturri anitz konbinatuta</string>
+    <string name="batch_patch_multi_source_warning">Herramientzapean dauden aplikazio batzuek gai aktibatutako iturri anitzetako patch-ak konbinatzen dituzte. Gertaera ezagunak ez diren gatazkak badira, bertsatu aplikazio bakoitzaren hautaketa</string>
+    <string name="batch_patch_summary_saved_hint">Patchatutako APKak zure irteera folderan gordetzen dira eta instalatzeko prest daude</string>
+    <string name="batch_patch_action_start">Haste batch-a (%1$d)</string>
+    <string name="batch_patch_action_add_apks">APKak gehitu</string>
+    <string name="batch_patch_action_done">Eginda</string>
+    <string name="batch_patch_action_stop">Gelditu</string>
+    <string name="batch_patch_action_retry_unfinished">Berrespaundu amaitu gabekoak</string>
+    <string name="batch_patch_action_install_all">Denak instalatu (%1$d)</string>
+    <string name="batch_patch_action_installing_progress">%1$d %2$d-tik instalatzen…</string>
+    <string name="batch_patch_action_attach_apk">APK erlazatu</string>
+    <string name="batch_patch_action_download_apk">Deskargatu APK</string>
+    <string name="batch_patch_action_edit_patches">Editatu patchak</string>
+    <string name="batch_patch_action_choose_source">Iturria</string>
+    <string name="batch_patch_action_force_version">Bertsioa behartu</string>
+    <string name="batch_patch_action_exclude">Baztertu</string>
+    <string name="batch_patch_action_include">Sartu</string>
+    <string name="batch_patch_action_install">Instalatu</string>
+    <string name="batch_patch_action_mount">Muntatu</string>
+    <string name="batch_patch_action_view_error">Ikusi errorea</string>
+    <string name="batch_patch_action_save_selection">Gorde hautapena (%1$d)</string>
+    <string name="batch_patch_state_needs_apk">APK behar da</string>
+    <string name="batch_patch_state_no_patches">Patchik ez</string>
+    <string name="batch_patch_state_no_selection">Ez da patchik hautatuta</string>
+    <string name="batch_patch_state_excluded">Baztertuta</string>
+    <string name="batch_patch_state_running">Patchatzen…</string>
+    <string name="batch_patch_state_cancelled">Ezeztatuta</string>
+    <string name="batch_patch_badge_forced">Behartuta</string>
+    <string name="batch_patch_badge_newer_version">v%1$s eskuragarri</string>
+    <string name="batch_patch_badge_install_failed">Instalatzeak huts egin du</string>
+    <string name="batch_patch_source_saved">Jatorrizkoa gordez</string>
+    <string name="batch_patch_source_attached">Erantsitako fitxategia</string>
+    <string name="batch_patch_detail_wrong_package">Kematico APK%1$srentzat da, %2$srentzat ez</string>
+    <string name="batch_patch_detail_needs_apk">Ez da APK lokalik aurkitu. G桁atuko APK bat erlazatu edo deskargatu</string>
+    <string name="batch_patch_detail_version_mismatch">%1$s bertsioa ez dago aktibatutako patch-ek ofizialki onartuta</string>
+    <string name="batch_patch_detail_no_patches">Aktibatutako patch-iturci batek ere ez du aplikazio hau onartzen.</string>
+    <string name="batch_patch_detail_no_selection">Ez da patchikik aukeratu aplikazio honentzat.</string>
+    <string name="batch_patch_detail_failed_patch">Huts egin du patch honetan: %1$s</string>
+    <string name="batch_patch_dialog_stop_title">Batch patching gelditu?</string>
+    <string name="batch_patch_dialog_stop_message">Uneko patchatze prozesuan dagoen aplikazioa bertatu egingo da eta ilaran dauden gainerako aplikazioak saltzatu egingo dira. Patchatuta dagoen aplikazioak mantenduko dira</string>
+    <string name="batch_patch_dialog_stop_confirm">Batch-a stopatu</string>
+    <string name="batch_patch_dialog_leave_title">Batch-aren ilara geroagoerako mantendu?</string>
+    <string name="batch_patch_dialog_leave_message">Ilara hau mantendu diezazuke aplikazio gehiago gehitzeko eta geroago hasterreko, edo orain hustu</string>
+    <string name="batch_patch_dialog_leave_keep">Ilara mantendu</string>
+    <string name="batch_patch_dialog_leave_clear">Garbitu ilara</string>
+    <string name="batch_patch_dialog_clear_title">Batch-aren ilara hustu?</string>
+    <string name="batch_patch_dialog_clear_message">Aplikazio guztiak kendu batch-aren ilara aktualetik?</string>
+    <string name="batch_patch_dialog_error_title">Patch-en errorea · %1$s</string>
+    <string name="batch_patch_dialog_source_title">Aukeratu patch-iturria · %1$s</string>
+    <string name="batch_patch_drop_hint">Utzi APKak hemen eragoztekizun edo gehitu patch masiboaren pausedan</string>
+    <string name="batch_patch_already_running">Patch masiboa exekutatzen ari da. Ireki patch masiboaren pantaila prozesuaren aurrerapena egiteko</string>
+    <string name="batch_home_banner_running_title">Patch masiboa prozesuan</string>
+    <string name="batch_home_banner_finished_title">Patch masiboa amaituta</string>
+    <string name="batch_home_banner_stopped_title">Patch masiboa stopatuta</string>
+    <string name="batch_home_banner_queued_title">Patch masiboaren pauseta gordetakoa</string>
+    <string name="batch_home_banner_open_queue">Ireki ilara</string>
+    <string name="batch_home_updates_patch_all">Patch guztiak</string>
+    <string name="batch_home_multiselect_toggle">Hautatu</string>
+    <string name="batch_home_multiselect_select_all">Denak hautatu</string>
+    <string name="batch_home_multiselect_deselect_all">Denak desautatu</string>
+    <string name="batch_home_multiselect_patch">Patch hautatuak (%1$d)</string>
+    <string name="batch_home_multiselect_add">Gehitu ilarara (%1$d)</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_shape_circle">Zirkulua</string>
@@ -567,6 +645,7 @@
     <string name="source_card_updates_manual">Eskuz (fitxategia ordezkatzea)</string>
     <string name="source_card_loads_newest">Karpetako .mpp berriena</string>
     <string name="source_card_loads_pr">Azken pull request build-a</string>
+    <string name="source_card_loads_json">JSON manifestuetik</string>
     <string name="source_card_disabled">Iturri hau desaktibatuta dago. Aktibatuko azalduzu patch-ak kargatzeko</string>
     <string name="source_card_disabled_tag">Desgaituta</string>
     <string name="source_card_last_enabled">Gutxienez iturri bat aktibatuta egiteko</string>
@@ -580,6 +659,7 @@
     <string name="source_card_show_in_folder">Erutsi karpetan</string>
     <string name="source_card_more_description">Ekintza gehiago</string>
     <string name="source_card_browse_patches">Arakatu patch-ak</string>
+    <string name="source_card_report_issue">Eman arazo baten berri</string>
     <string name="source_card_priority">Prioritatea %1$d</string>
     <string name="source_card_open_link">Ireki %1$s nabigatzailean</string>
     <string name="source_card_enable_description">Gaitu %1$s</string>
@@ -629,6 +709,8 @@
     <string name="patch_source_dialog_kind_local">Lokala</string>
     <string name="patch_source_dialog_valid_github">GitHub biltegia</string>
     <string name="patch_source_dialog_valid_gitlab">GitLab biltegia</string>
+    <string name="patch_source_dialog_valid_codeberg">Codeberg repositorioa</string>
+    <string name="patch_source_dialog_valid_json">JSON patch bundle bat</string>
     <string name="patch_source_dialog_valid_pr">Pull request #%1$s %2$s-ean. PR honetako azken build-a beti erabiltzen du</string>
     <string name="patch_source_dialog_builtin_note">Hau da txantxegiteko iturri integratua. Bere izena eta kokapena ezin dira alda tu. Stable eta pre-release arteen aldatu bere txartelko botoiaren bidez</string>
     <!-- Signing Key Trust Dialog -->
@@ -642,17 +724,19 @@
     <string name="patch_source_dialog_local_file_label">Fitxategi lokala</string>
     <string name="patch_source_dialog_name_label">Izena</string>
     <string name="patch_source_dialog_name_placeholder">Nire Patch Pertsonalizatuak</string>
-    <string name="patch_source_dialog_repo_url_label">Biltegi URLa</string>
-    <string name="patch_source_dialog_repo_placeholder">github.com/jabea/biltegia edo gitlab.com/jabea/biltegia</string>
-    <string name="patch_source_dialog_repo_hint">GitHub, GitLab edo morphe.software/add-source estekak onartzen ditu</string>
+    <string name="patch_source_dialog_repo_url_label">Iturri URL-a</string>
+    <string name="patch_source_dialog_repo_placeholder">github.com/abari/repo edo example.com/patches-bundle.json</string>
+    <string name="patch_source_dialog_repo_hint">GitHub, GitLab, Codeberg, .json URL edo morphe.software/add-source esteka onartzen ditu</string>
     <string name="patch_source_dialog_error_name_required">Izena beharrezkoa da</string>
-    <string name="patch_source_dialog_error_invalid_url">Sartu GitHub edo GitLab URL bali bat</string>
+    <string name="patch_source_dialog_error_invalid_url">Sartu GitHub, GitLab, Codeberg edo .json URL balidazio bat</string>
     <string name="patch_source_dialog_error_invalid_file">Aukeratu .mpp fitxategi bali bat</string>
     <string name="patch_source_dialog_add_button">Gehitu</string>
     <string name="patch_source_dialog_edit_title">Iturburua editatu</string>
     <string name="patch_source_dialog_type_github_repo">GitHub biltegia</string>
     <string name="patch_source_dialog_type_github_pr">GitHub Pull Request</string>
     <string name="patch_source_dialog_type_gitlab_repo">GitLab Biltegia</string>
+    <string name="patch_source_dialog_type_codeberg_repo">Codeberg Repositorioa</string>
+    <string name="patch_source_dialog_type_json_bundle">JSON Patch Bundlea</string>
     <string name="patch_source_dialog_mpp_or_folder_label">.mpp fitxategia edo karpeta</string>
     <string name="patch_source_dialog_mpp_label">.mpp fitxategia</string>
     <string name="patch_source_dialog_path_placeholder_dev">Bidea .mpp edo karpetara</string>
@@ -693,6 +777,19 @@
     <string name="update_banner_from_version">v%1$s bertsioatik</string>
     <string name="update_banner_later_button">Geroago</string>
     <string name="update_banner_skip_button">Pasatu v%1$s</string>
+    <string name="update_banner_downloading">Eguneratzea deskargatzen · v%1$s</string>
+    <string name="update_banner_verifying">Eguneratzea egiaztatzen · v%1$s</string>
+    <string name="update_banner_verifying_subtitle">Deskargatutako paketea egiaztatzen...</string>
+    <string name="update_banner_ready">Eguneratzea prest · v%1$s</string>
+    <string name="update_banner_ready_subtitle">Berrabiarazi Morphe Desktop eguneratzea amaitzeko</string>
+    <string name="update_banner_ready_patching_subtitle">Amaitu patching-a berrabiarazi aurretik</string>
+    <string name="update_banner_applying">Eguneratzea instalatzen · v%1$s</string>
+    <string name="update_banner_applying_subtitle">Morphe Desktop berrabiarazten...</string>
+    <string name="update_banner_failed">Eguneratzea huts egin du</string>
+    <string name="update_banner_restart_button">Berrabiarazi orain</string>
+    <string name="update_banner_open_releases">Ireki kaleratzeak</string>
+    <string name="update_banner_homebrew_hint">Homebrew-k kudeatzen du · exekutatu brew upgrade morphe</string>
+    <string name="update_banner_progress_size">%1$s / %2$s</string>
     <string name="home_updating_sources">Iturriak eguneratzen ari zaitezke…</string>
     <string name="home_update_success">Iturrien eguneratzea amaieratu da</string>
     <string name="home_update_success_subtitle">Zure iturriak eguneratuta daude</string>
@@ -781,11 +878,6 @@
     <string name="settings_section_strip_libs">Libs stripatu</string>
     <string name="settings_toggle_developer_options_label">Garapideko aukerak</string>
     <string name="settings_toggle_developer_options_desc">Patch garapideentzat. Patch-ak buildatzeko eta testatzeko workflow aukera batzuk aktibatzen ditu (ikusi dokumentazioa zerrenda osoa lortzeko). Une honetan, iturri lokal bat karpetara zuzenduta dago Morphe-k beti bere .mpp berriena kargatu dezan</string>
-    <string name="settings_dev_bytecode_mode_label">Bytecode modua</string>
-    <string name="settings_dev_bytecode_mode_desc">Patching prozesuan DEX bytecode-ri aplikatzen zaion transformazio modua</string>
-    <string name="settings_dev_bytecode_mode_strip_fast">Azkarra</string>
-    <string name="settings_dev_bytecode_mode_strip_safe">Segurua</string>
-    <string name="settings_dev_bytecode_mode_full">Osoa</string>
     <string name="settings_dev_validate_label">Hatz-marken balidazioa</string>
     <string name="settings_dev_validate_desc">Balidatu match() bakoitzak metodo bakarra soilik aurkitzen duela (patching motelagoa, patch probetarako)</string>
     <string name="settings_dev_verify_sdk_label">Android SDK egiaztapena</string>
@@ -806,8 +898,22 @@
     <string name="settings_output_folder_default">APK-en karpeta (lehenetsia)</string>
     <string name="settings_output_folder_picker_title">Aukeratu irteerako karpeta</string>
     <string name="settings_output_folder_not_found">Karpeta ez da aurkitu, hurrengo patchean sortuko da</string>
+    <string name="settings_section_original_apks">Jatorrizko APKak</string>
+    <string name="settings_original_apks_mode_label">Jatorrizko APKak gordetzea</string>
+    <string name="settings_original_apks_mode_copy">Kopiatu</string>
+    <string name="settings_original_apks_mode_move">Move</string>
+    <string name="settings_original_apks_mode_desc_copy">Aplikazio bakoitzaren jatorrizko APKa kopiatzen du patch-atzean, gero berriz patch-atu daitekeen moduan. Aplikazio bakoitzaren azken bertsioa bakarrik gordetzen da</string>
+    <string name="settings_original_apks_mode_desc_move">Aplikazio bakoitzaren jatorrizko APKa mugitzen du patch-atzean, hautatu zuen tokitik ezabatuz. Aplikazio bakoitzaren azken bertsioa bakarrik gordetzen da</string>
+    <string name="settings_original_apks_mode_desc_off">Jatorrizko APKak ez dira gordetzen. Berriz patch-atzeko, hautatutako APKa horrengo tokian egon behar da</string>
+    <string name="settings_original_apks_kept_title">Gorde diren jatorrizko APKak</string>
+    <string name="settings_original_apks_open_button">Ireki karpeta</string>
+    <string name="settings_original_apks_confirm_title">Gorde diren jatorrizko APKak ezabatu?</string>
+    <string name="settings_original_apks_confirm_message">Honek Morphek gordetako jatorrizko APK guztiak ezabatuko ditu. Aplikazio bat berriz patching egiteko, bere APKa berriro beharko da</string>
+    <string name="settings_section_adb_install">ADB &amp; Instalazioa</string>
     <string name="settings_toggle_auto_start_adb_label">ADB automatikoki abiarazi</string>
     <string name="settings_toggle_auto_start_adb_desc">Abiaratzean ADB daemon-a sortu konektatutako gailuak monitorizatzeko. Desaktibatuta dagoenean, Morphe-k ez du inoiz zerbitzaria abiarazten, eta instalatzeko/push ezaugarriak desaktibatuta daude</string>
+    <string name="settings_toggle_auto_install_label">Auto-instalatu patching ostean</string>
+    <string name="settings_toggle_auto_install_desc">Automatiki instalatu edo mount egin patched aplikazioak hautatutako ADB gailuan patching amaitu ondoren</string>
     <string name="settings_section_storage">Biltegiratzea eta cachea</string>
     <string name="settings_cache_clear_all_title">Garbitu cache guztia</string>
     <string name="settings_cache_category_patches">Patchak</string>
@@ -880,8 +986,8 @@
     <string name="settings_cert_info_sha256">SHA-256 hatz-marka</string>
     <string name="settings_cert_info_sha1">SHA-1 hatz-marka</string>
     <string name="settings_cert_info_could_not_read">Ezin izan da keystore-a irakurri. Egiaztatu pasahitza eta alias-a</string>
-    <string name="settings_cert_warning_alias_not_found">\"%1$s\" alias-a ez da keystore-an aurkitu</string>
-    <string name="settings_cert_warning_key_password_incorrect">Giltzaren pasahitza ez da zuzena \"%1$s\" alias-erako</string>
+    <string name="settings_cert_warning_alias_not_found">"%1$s" alias-a ez da keystore-an aurkitu</string>
+    <string name="settings_cert_warning_key_password_incorrect">Giltzaren pasahitza ez da zuzena "%1$s" alias-erako</string>
     <!-- Settings - Runtime Logs -->
     <string name="settings_runtime_logs_title">Patchatutako aplikazioaren runtime log-ak</string>
     <string name="settings_runtime_logs_desc">Bildu zure telefonoaren log-ak patchatutako aplikazio bat crash egin edo gaizki funtzionatu ondoren. Garbitu akatsa errepikatu aurretik, eta gorde iragazitako irteera akats-txosten batean erantsi ahal izateko</string>
@@ -900,7 +1006,7 @@
     <string name="settings_github_pat_label">Sarbide-token pertsonala</string>
     <!-- App Info Dialog -->
     <string name="about_component">Mahaian</string>
-    <string name="about_version_patcher_library">Patcher v%1$s · Liburutegia v%2$s</string>
+    <string name="about_version_patcher">Patcher b%1$s</string>
     <string name="about_update_available">Eguneratzea eskuragarri: %1$s</string>
     <string name="about_up_to_date">Eguneratuta</string>
     <string name="about_links">Esteka ofizialak</string>
@@ -918,7 +1024,6 @@
     <string name="people_more">Eta %1$s gehiago</string>
     <string name="people_unavailable">Ezin izan da zerrenda kargatu</string>
     <!-- Changelog Dialog -->
-    <string name="changelog_badge_installed">Instalatua</string>
     <string name="changelog_badge_latest">Azkenena</string>
     <string name="changelog_badge_prerelease">Aurrebertsioa</string>
     <string name="changelog_date_today">Gaur</string>

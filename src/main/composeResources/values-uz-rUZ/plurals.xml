@@ -41,8 +41,8 @@
         <item quantity="other">%1$d yadro</item>
     </plurals>
     <plurals name="changelog_change_count">
-        <item quantity="one">%1$d o\"zgarish</item>
-        <item quantity="other">%1$d ta o\"zgarish</item>
+        <item quantity="one">%1$d o"zgarish</item>
+        <item quantity="other">%1$d ta o"zgarish</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d kun oldin</item>
@@ -87,5 +87,17 @@
     <plurals name="versions_option_count">
         <item quantity="one">%1$d ta variant</item>
         <item quantity="other">%1$d ta variant</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="one">%2$d ta ilovadan %1$d tasi tayyor</item>
+        <item quantity="other">%2$d ta ilovadan %1$d tasi tayyor</item>
+    </plurals>
+    <plurals name="batch_queue_pending_count">
+        <item quantity="one">%1$d ta ilova navbatda</item>
+        <item quantity="other">%1$d ta ilova navbatda</item>
+    </plurals>
+    <plurals name="batch_selected_count">
+        <item quantity="one">%1$d ta tanlandi</item>
+        <item quantity="other">%1$d ta tanlandi</item>
     </plurals>
 </resources>

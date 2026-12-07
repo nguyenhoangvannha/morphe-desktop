@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import app.morphe.engine.SaveOriginalApk
 import app.morphe.engine.config.EngineConfig
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.gui.data.constants.AppConstants
@@ -135,9 +136,19 @@ class SettingsStateHolder(
         scope.launch { engineConfigRepository.setAutoStartAdb(enabled) }
     }
 
+    fun setAutoInstallAfterPatching(enabled: Boolean) {
+        engineConfig = engineConfig.copy(autoInstallAfterPatching = enabled)
+        scope.launch { engineConfigRepository.setAutoInstallAfterPatching(enabled) }
+    }
+
     fun setAutoCleanupTempFiles(enabled: Boolean) {
         engineConfig = engineConfig.copy(autoCleanupTempFiles = enabled)
         scope.launch { engineConfigRepository.setAutoCleanupTempFiles(enabled) }
+    }
+
+    fun setSaveOriginalApkMode(mode: SaveOriginalApk?) {
+        engineConfig = engineConfig.copy(saveOriginalApks = mode != null, moveOriginalApks = mode == SaveOriginalApk.MOVE)
+        scope.launch { engineConfigRepository.setSaveOriginalApkMode(mode) }
     }
 
     fun setUpdateChannel(pref: UpdateChannelPreference) {
@@ -167,11 +178,6 @@ class SettingsStateHolder(
     fun setDeveloperOptions(enabled: Boolean) {
         engineConfig = engineConfig.copy(developerOptions = enabled)
         scope.launch { engineConfigRepository.setDeveloperOptions(enabled) }
-    }
-
-    fun setBytecodeMode(mode: String) {
-        engineConfig = engineConfig.copy(bytecodeMode = mode)
-        scope.launch { engineConfigRepository.setBytecodeMode(mode) }
     }
 
     fun setValidateFingerprints(enabled: Boolean) {

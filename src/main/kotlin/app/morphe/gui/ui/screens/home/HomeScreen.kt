@@ -22,14 +22,21 @@ import app.morphe.engine.model.VersionStatus
 import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.patches.resolveVersionStatus
 import app.morphe.engine.util.AdbException
+import app.morphe.gui.BatchPatcherScreenRoute
+import app.morphe.gui.LocalExitApplication
+import app.morphe.gui.LocalIsPatching
 import app.morphe.gui.LocalModeState
 import app.morphe.gui.LocalNavController
 import app.morphe.gui.PatchSelectionParams
 import app.morphe.gui.PatchSelectionScreenRoute
 import app.morphe.gui.PatchesScreenRoute
+import app.morphe.gui.batch.BatchPatchCoordinator
+import app.morphe.gui.batch.BatchTarget
 import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
 import app.morphe.gui.PatchingScreenRoute
+import app.morphe.gui.data.repository.AppUpdateManager
+import app.morphe.gui.data.repository.AppUpdateState
 import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.AddPatchSourceDialog
@@ -47,9 +54,10 @@ import app.morphe.gui.ui.screens.home.components.PatchedAppDetailDialog
 import app.morphe.gui.ui.screens.home.components.UninstallConfirmDialog
 import app.morphe.gui.ui.screens.home.components.VersionWarningDialog
 import app.morphe.gui.ui.screens.home.components.handleContinue
-import app.morphe.gui.ui.screens.home.components.openFilePicker
+import app.morphe.gui.ui.screens.home.components.openFilesPicker
 import app.morphe.gui.ui.screens.home.components.proceedToPatching
 import app.morphe.gui.ui.theme.Defaults
+import app.morphe.gui.ui.theme.backgrounds.startBackgroundMotion
 import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.gui.util.PatchException
 import app.morphe.gui.util.getUserMessage
@@ -61,14 +69,19 @@ import app.morphe.gui.util.sourceSigningKeyFingerprintMap
 import app.morphe.gui.util.sourceSigningKeyMap
 import app.morphe.gui.util.sourceUpdateMap
 import app.morphe.gui.util.sourceVersionMap
+import app.morphe.morphe_desktop.generated.resources.*
 import java.awt.Desktop
 import java.io.File
 import java.util.UUID
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+
+// Whether the home body has shown in this run; its first showing skips the enter animation.
+private var homeBodyShown = false
 
 @Composable
 fun HomeScreen(
@@ -93,7 +106,24 @@ fun HomeScreenContent(
 
     val coroutineScope = rememberCoroutineScope()
     val patchSourceManager: PatchSourceManager = koinInject()
+    val batchPatchCoordinator: BatchPatchCoordinator = koinInject()
+    val appUpdateManager: AppUpdateManager = koinInject()
     val allSources by patchSourceManager.allSources.collectAsState()
+    val batchState by batchPatchCoordinator.state.collectAsState()
+    val savedBatchQueue by batchPatchCoordinator.savedQueue.collectAsState()
+    val isBatchRunning = batchState?.isActive == true
+    val hasPendingBatchQueue = batchState?.isPending == true || (batchState == null && savedBatchQueue != null)
+    val appUpdateState by appUpdateManager.state.collectAsState()
+    val isPatching by LocalIsPatching.current
+    val exitApplication = LocalExitApplication.current
+
+    LaunchedEffect(viewModel) {
+        viewModel.navigateToBatch.collect {
+            navController.navigate(BatchPatcherScreenRoute) {
+                launchSingleTop = true
+            }
+        }
+    }
 
     val pagerState = rememberPagerState(initialPage = uiState.selectedPage.ordinal) { HomePage.entries.size }
     val openPage: (HomePage) -> Unit = { page ->
@@ -141,13 +171,20 @@ fun HomeScreenContent(
     }
 
     var forgetConfirm by remember { mutableStateOf<PatchedAppRecord?>(null) }
-    val onForget: (String) -> Unit = { pkg -> forgetConfirm = viewModel.getPatchedRecord(pkg) }
+    var forgetDeleteOriginal by remember { mutableStateOf(false) }
+    val onForget: (String) -> Unit = { pkg ->
+        forgetDeleteOriginal = false
+        forgetConfirm = viewModel.getPatchedRecord(pkg)
+    }
     forgetConfirm?.let { record ->
         ForgetConfirmDialog(
             record = record,
+            hasKeptOriginal = remember(record) { viewModel.keptOriginalOf(record) != null },
+            deleteOriginal = forgetDeleteOriginal,
+            onDeleteOriginalChange = { forgetDeleteOriginal = it },
             onDismiss = { forgetConfirm = null },
             onConfirm = {
-                viewModel.forgetPatchedApp(record.packageName)
+                viewModel.forgetPatchedApp(record.packageName, deleteOriginal = forgetDeleteOriginal)
                 forgetConfirm = null
             },
         )
@@ -155,8 +192,10 @@ fun HomeScreenContent(
 
     var uninstallConfirm by remember { mutableStateOf<PatchedAppRecord?>(null) }
     var uninstallAlsoForget by remember { mutableStateOf(false) }
+    var uninstallDeleteOriginal by remember { mutableStateOf(false) }
     val onUninstall: (String) -> Unit = { pkg ->
         uninstallAlsoForget = false
+        uninstallDeleteOriginal = false
         uninstallConfirm = viewModel.getPatchedRecord(pkg)
     }
     uninstallConfirm?.let { record ->
@@ -164,9 +203,16 @@ fun HomeScreenContent(
             record = record,
             alsoForget = uninstallAlsoForget,
             onAlsoForgetChange = { uninstallAlsoForget = it },
+            hasKeptOriginal = remember(record) { viewModel.keptOriginalOf(record) != null },
+            deleteOriginal = uninstallDeleteOriginal,
+            onDeleteOriginalChange = { uninstallDeleteOriginal = it },
             onDismiss = { uninstallConfirm = null },
             onConfirm = {
-                viewModel.uninstallPatchedApp(record.packageName, alsoForget = uninstallAlsoForget)
+                viewModel.uninstallPatchedApp(
+                    record.packageName,
+                    alsoForget = uninstallAlsoForget,
+                    deleteOriginal = uninstallDeleteOriginal,
+                )
                 uninstallConfirm = null
             },
         )
@@ -247,6 +293,10 @@ fun HomeScreenContent(
             patchPrepProgress = patchPrepProgress,
             onPatchWith = { apkPath, overrides, chosenSource ->
                 coroutineScope.launch {
+                    if (viewModel.isBatchRunning()) {
+                        viewModel.showError(getString(Res.string.batch_patch_already_running))
+                        return@launch
+                    }
                     preparingPatch = true
                     patchPrepProgress = null
                     try {
@@ -293,6 +343,7 @@ fun HomeScreenContent(
     val currentEntry by navController.currentBackStackEntryAsState()
     LaunchedEffect(currentEntry) {
         viewModel.refreshPatchesIfNeeded()
+        viewModel.clearSelectionIfMissing()
     }
 
     FullScreenDropZone(
@@ -385,21 +436,29 @@ fun HomeScreenContent(
             val onClearClick: () -> Unit = { viewModel.clearSelection() }
             val onChangeClick: () -> Unit = {
                 coroutineScope.launch {
-                    openFilePicker()?.let { file ->
-                        viewModel.onFileSelected(file)
+                    val files = openFilesPicker().orEmpty()
+                    when {
+                        files.size >= 2 -> viewModel.enqueueApkFiles(files)
+                        files.size == 1 -> viewModel.onFileSelected(files.first())
                     }
                 }
             }
             val onContinueClick: () -> Unit = {
-                handleContinue(
-                    uiState = if (activeApkInfo != null) uiState.copy(apkInfo = activeApkInfo) else uiState,
-                    viewModel = viewModel,
-                    navController = navController,
-                    isSimple = isSimple,
-                    selectedPatchSource = effectiveSimplePatchSource,
-                    coroutineScope = coroutineScope,
-                ) {
-                    showVersionWarningDialog = true
+                if (viewModel.isBatchRunning()) {
+                    coroutineScope.launch {
+                        viewModel.showError(getString(Res.string.batch_patch_already_running))
+                    }
+                } else {
+                    handleContinue(
+                        uiState = if (activeApkInfo != null) uiState.copy(apkInfo = activeApkInfo) else uiState,
+                        viewModel = viewModel,
+                        navController = navController,
+                        isSimple = isSimple,
+                        selectedPatchSource = effectiveSimplePatchSource,
+                        coroutineScope = coroutineScope,
+                    ) {
+                        showVersionWarningDialog = true
+                    }
                 }
             }
 
@@ -445,10 +504,15 @@ fun HomeScreenContent(
                         onSelectPage = openPage,
                     )
 
-                    key(currentEntry) {
-                        var contentVisible by remember { mutableStateOf(false) }
+                    // Until the back stack state arrives, key on the entry already showing, so the
+                    // body is not built a second time on startup.
+                    key(currentEntry ?: navController.currentBackStackEntry) {
+                        // The first showing appears at once; coming back to this screen fades it in.
+                        var contentVisible by remember { mutableStateOf(!homeBodyShown) }
                         LaunchedEffect(Unit) {
                             contentVisible = true
+                            homeBodyShown = true
+                            startBackgroundMotion()
                         }
 
                         AnimatedVisibility(
@@ -463,7 +527,24 @@ fun HomeScreenContent(
                             Column(modifier = Modifier.fillMaxSize()) {
                         HomeBanners(
                             uiState = uiState,
+                            appUpdateState = appUpdateState,
+                            installation = appUpdateManager.installation,
+                            isPatching = isPatching,
                             hideUpdateBanner = isChangelogOpen && uiState.selectedPage == HomePage.SETTINGS,
+                            onStartUpdate = { info ->
+                                appUpdateManager.startUpdate(info, { isPatching }, exitApplication)
+                            },
+                            onCancelUpdate = { appUpdateManager.cancelDownload() },
+                            onRestartToUpdate = { appUpdateManager.applyStagedUpdate(exitApplication) },
+                            onRetryUpdate = { info ->
+                                val failedStaged = (appUpdateState as? AppUpdateState.Failed)?.staged
+                                if (failedStaged != null) {
+                                    appUpdateManager.applyStagedUpdate(exitApplication)
+                                } else {
+                                    appUpdateManager.startUpdate(info, { isPatching }, exitApplication)
+                                }
+                            },
+                            onDismissUpdateError = { appUpdateManager.clearError() },
                             onDismissSourceUpdate = { viewModel.dismissSourceUpdateBanner() },
                             onDismissUpdateSession = { viewModel.dismissUpdateForSession() },
                             onDismissUpdateVersion = { viewModel.dismissUpdateForVersion() },
@@ -475,6 +556,10 @@ fun HomeScreenContent(
                                 openChangelogToken++
                                 openPage(HomePage.SETTINGS)
                             },
+                            batchState = batchState,
+                            savedBatchQueue = savedBatchQueue,
+                            onOpenBatch = { viewModel.openBatchQueue() },
+                            onDismissBatch = { batchPatchCoordinator.clear() },
                         )
                         HorizontalPager(
                             state = pagerState,
@@ -564,6 +649,12 @@ fun HomeScreenContent(
                                         onChangeClick = onChangeClick,
                                         onContinueClick = onContinueClick,
                                         isSimple = isSimple,
+                                        hasPendingBatchQueue = hasPendingBatchQueue,
+                                        isBatchRunning = isBatchRunning,
+                                        onPatchOutdatedAll = { viewModel.enqueueOutdatedApps() },
+                                        onBatchPatchSelected = { pkgs ->
+                                            viewModel.enqueueBatchTargets(pkgs.map { BatchTarget(it) })
+                                        },
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                 }
