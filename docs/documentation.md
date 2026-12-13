@@ -56,6 +56,12 @@ Now that you've done your first run, let's dig deeper into how the magic happens
 Morphe keeps its runtime data: cached patch files, logs, scratch space for patching, and the default signing keystore in a single **`morphe-data/`** folder. By default, this folder is created **next to the JAR** you run, so it survives upgrades and is easy to find. 
 If that location isn't writable (e.g. running from an IDE, or from a read-only install path), Morphe falls back to **`~/morphe/`**. The startup logs print which one is in use (look for `Morphe data root: ...`).
 
+The **macOS app** and the **Windows app** from the release page always use **`~/morphe/`** (`%USERPROFILE%\morphe` on Windows), because updating replaces the whole app. Older macOS app builds kept `morphe-data/` inside the app, so copy it out **before** replacing one of those, or its patches, settings and signing key are deleted with it:
+
+```bash
+rsync -au /Applications/Morphe.app/Contents/app/morphe-data/ ~/morphe/
+```
+
 You can override the location entirely with the **`MORPHE_DATA_DIR`** environment variable. Point it at a writable directory and Morphe uses that as the data root, ahead of both the JAR-adjacent default and the `~/morphe/` fallback. This is meant for read-only or package-manager installs, where the JAR's own folder isn't writable and you'd rather choose the location than land in `~/morphe/`. If the path you set isn't writable, Morphe logs a warning and ignores it.
 
 Homebrew sets `MORPHE_DATA_DIR` to `$(brew --prefix)/var/morphe` by default, so Morphe's data persists separately from the installed application. You can override it by setting `MORPHE_DATA_DIR` before running `morphe`.

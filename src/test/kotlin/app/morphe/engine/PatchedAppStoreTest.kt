@@ -70,6 +70,18 @@ class PatchedAppStoreTest {
     }
 
     @Test
+    fun `kept original is found again after the data folder moved`() = runBlocking {
+        val kept = File(tmpDir, "original-apks/com.a-1.0.apk")
+        kept.parentFile.mkdirs()
+        kept.writeText("apk")
+        newStore().upsert(record("com.a").copy(inputApkPath = "/old/morphe-data/original-apks/${kept.name}"))
+        newStore().upsert(record("com.b").copy(inputApkPath = "/old/morphe-data/original-apks/gone.apk"))
+
+        assertEquals(kept.absolutePath, newStore().get("com.a")?.inputApkPath)
+        assertEquals("/old/morphe-data/original-apks/gone.apk", newStore().get("com.b")?.inputApkPath)
+    }
+
+    @Test
     fun `most recently upserted comes first`() = runBlocking {
         val store = newStore()
         store.upsert(record("com.a"))

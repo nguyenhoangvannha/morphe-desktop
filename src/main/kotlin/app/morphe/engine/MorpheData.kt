@@ -57,6 +57,7 @@ object MorpheData {
     private enum class FallbackReason(val message: String) {
         NO_JAR_LOCATION("Could not determine JAR location (running from IDE / classpath?)"),
         NOT_A_JAR("Running source is not a JAR (likely IDE / `./gradlew run`)"),
+        PACKAGED_APP("The app folder is replaced as a whole on update"),
         NOT_WRITABLE("JAR directory is not writable"),
         EXCEPTION("Exception while resolving JAR location"),
     }
@@ -104,11 +105,24 @@ object MorpheData {
             return null to FallbackReason.NOT_A_JAR
         }
 
+        if (isInsidePackagedApp(jarFile)) {
+            return null to FallbackReason.PACKAGED_APP
+        }
+
         val candidate = File(jarFile.parentFile, "morphe-data")
         if (!isWritable(candidate)) {
             return null to FallbackReason.NOT_WRITABLE
         }
         return candidate to null
+    }
+
+    /**
+     * Whether [jar] sits in an app built by jpackage (the macOS `.app` or the Windows folder), which
+     * has it in `app/` beside `runtime/`. Data kept there would be deleted by the next update.
+     */
+    internal fun isInsidePackagedApp(jar: File): Boolean {
+        val appDir = jar.parentFile ?: return false
+        return appDir.name == "app" && File(appDir.parentFile, "runtime").isDirectory
     }
 
     /** Resolves data directory from MORPHE_DATA_DIR if set and writable. */

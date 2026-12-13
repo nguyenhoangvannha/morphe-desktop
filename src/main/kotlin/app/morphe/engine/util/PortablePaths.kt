@@ -32,7 +32,10 @@ object PortablePaths {
     fun resolve(stored: String): File {
         val f = File(stored)
         if (f.isAbsolute) return f
-        val anchor = MorpheData.bundleRoot ?: return f.absoluteFile
-        return File(anchor, stored)
+        MorpheData.bundleRoot?.let { return File(it, stored) }
+        // Saved while the data sat beside the JAR, and since moved out with the data folder.
+        val path = stored.replace('\\', '/')
+        if (!path.startsWith("morphe-data/")) return f.absoluteFile
+        return File(MorpheData.root, path.removePrefix("morphe-data/"))
     }
 }

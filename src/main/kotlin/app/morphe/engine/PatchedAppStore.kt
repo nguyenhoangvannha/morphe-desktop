@@ -83,9 +83,18 @@ class PatchedAppStore(
             }
         } else {
             emptyList()
-        }
+        }.map(::followKeptOriginal)
         cache = records
         return records
+    }
+
+    /** Points a record at its kept original after the data folder, recorded in full, has moved. */
+    private fun followKeptOriginal(record: PatchedAppRecord): PatchedAppRecord {
+        val originals = File(file.parentFile, MorpheData.originalApksDir.name)
+        val recorded = File(record.inputApkPath)
+        if (recorded.parentFile?.name != originals.name) return record
+        val current = File(originals, recorded.name)
+        return if (current.isFile) record.copy(inputApkPath = current.absolutePath) else record
     }
 
     private fun persist(records: List<PatchedAppRecord>) {

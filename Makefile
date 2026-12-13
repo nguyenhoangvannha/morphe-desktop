@@ -91,6 +91,11 @@ clean:
 ## install: Install Morphe.app to /Applications
 install: $(APP)
 	@echo "==> Installing Morphe.app to /Applications..."
+	@# Older builds kept their data inside the app, which is about to be removed
+	@if [ -d "/Applications/Morphe.app/Contents/app/morphe-data" ]; then \
+		echo "==> Copying data out of the old app to ~/morphe..."; \
+		mkdir -p "$$HOME/morphe" && rsync -au "/Applications/Morphe.app/Contents/app/morphe-data/" "$$HOME/morphe/"; \
+	fi
 	@rm -rf "/Applications/Morphe.app"
 	@cp -R "$(APP)" "/Applications/Morphe.app"
 	@echo "==> Installed Morphe.app to /Applications"
