@@ -27,6 +27,8 @@ All modifications made by Morphe can be found in the Git history.
 
 
 ## Prerequisites
+The macOS app (`*-macos-*.app.zip`) and the Windows app (`*-windows-x64.zip`, unzip and run `Morphe.exe`, or `morphe-cli.exe` in a terminal) on the release page include Java, so they need neither 1 nor 2.
+
 1. Java Runtime Environment 21 or above ([Azul Zulu JRE](https://www.azul.com/downloads/?version=java-21-lts&package=jre#zulu), [Temurin](https://adoptium.net/temurin/releases?version=21&os=any&arch=any) or [OpenJDK](https://jdk.java.net/archive/)).
 2. Morphe Desktop jar file (morphe-desktop-*-all.jar). Download the latest from [here](https://github.com/MorpheApp/morphe-desktop/releases/latest).
 
