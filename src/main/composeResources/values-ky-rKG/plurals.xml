@@ -4,9 +4,13 @@
         <item quantity="one">%1$d патч булагы жүктөлгөн жок. Ийгиликтүү жүктөлгөндөрү колдонулууда</item>
         <item quantity="other">%1$d патч булагы жүктөлгөн жок. Ийгиликтүү жүктөлгөндөрү колдонулууда</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d патчтелген тиркеме үчүн жаңыртуу бар</item>
-        <item quantity="other">%1$d патчтелген тиркеме үчүн жаңыртуулар бар</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d патчтелген тиркеме орнотулду</item>
+        <item quantity="other">%1$d патчтелген тиркеме орнотулду</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d бөгөттөлгөн патч булагы өчүрүлдү. Булактар бөлүмүнөн аны карап чыгып, өчүрүңүз</item>
+        <item quantity="other">%1$d бөгөттөлгөн патч булактары өчүрүлдү. Булактар бөлүмүнөн аларды карап чыгып, өчүрүңүз</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d сап %2$s файлына сакталды</item>
@@ -28,6 +32,14 @@
         <item quantity="one">%1$d патч</item>
         <item quantity="other">%1$d патч</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d маселе көңүл бурууну талап кылат</item>
+        <item quantity="other">%1$d маселе көңүл бурууну талап кылат</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d жөндөө "%2$s" менен дал келет</item>
+        <item quantity="other">%1$d жөндөө "%2$s" менен дал келет</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d карта муну алмаштырат</item>
         <item quantity="other">%1$d карта муну алмаштырат</item>
@@ -40,9 +52,25 @@
         <item quantity="one">%1$d ядро</item>
         <item quantity="other">%1$d ядро</item>
     </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d эскертүү</item>
+        <item quantity="other">%1$d эскертүү</item>
+    </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d өзгөрүү</item>
         <item quantity="other">%1$d өзгөрүү</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d секунд мурун</item>
+        <item quantity="other">%1$d секунд мурун</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d мүнөт мурун</item>
+        <item quantity="other">%1$d мүнөт мурун</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d саат мурун</item>
+        <item quantity="other">%1$d саат мурун</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d күн мурун</item>
@@ -63,10 +91,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d файл)</item>
         <item quantity="other">%1$s (%2$d файл)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Жалпысы: %1$s (%2$d файл)</item>
-        <item quantity="other">Жалпысы: %1$s (%2$d файл)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d чыгарылыш жаңыраак</item>
@@ -99,6 +123,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d тандалды</item>
         <item quantity="other">%1$d тандалды</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d түзүлүш</item>
+        <item quantity="other">%1$d түзүлүш</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s **%3$d түзүлүштүн %2$d-чисинде.**</item>
+        <item quantity="other">%1$s **%3$d түзүлүштүн %2$d-чисинде.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Түзүлүшүңүзгө орнотууга даяр</item>
+        <item quantity="other">Түзүлүштөрүңүзгө орнотууга даяр</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Түзүлүшүңүзгө орнотууга даяр. %2$s түзүлүшүндөгү %1$s жаңыланып, тиркеменин маалыматтары сакталат</item>
+        <item quantity="other">Түзүлүштөрүңүзгө орнотууга даяр. %2$s түзүлүшүндөгү %1$s жаңыланып, тиркеменин маалыматтары сакталат</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">%1$s器га орнатылууда. Түзмөктү туташтырылган абалда кармаңыз</item>
+        <item quantity="other">%1$s器га орнатылууда. Түзмөктөрдү туташтырылган абалда кармаңыз</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

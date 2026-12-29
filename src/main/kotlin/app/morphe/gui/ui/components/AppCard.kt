@@ -67,6 +67,16 @@ fun parseHexColor(hexString: String?, fallback: Color): Color {
     }
 }
 
+internal fun resolveAppAccentColor(
+    appIconColorHex: String?,
+    primary: Color,
+    isMonochrome: Boolean,
+): Color = if (isMonochrome) primary else parseHexColor(appIconColorHex, primary)
+
+@Composable
+fun appAccentColor(appIconColorHex: String?): Color =
+    resolveAppAccentColor(appIconColorHex, MorpheTheme.colors.primary, MorpheTheme.isMonochrome)
+
 internal fun Color.onCardGradient(): Color =
     if (luminance() < CARD_CONTRAST_FLOOR) lerp(this, Color.White, 0.55f) else this
 
@@ -172,6 +182,7 @@ fun AppCard(
     cornerRadius: Dp = MorpheTheme.shapes.mediumDp,
     appIconColorHex: String? = null,
     fill: MorpheFill? = null,
+    selected: Boolean = false,
     interactive: Boolean = true,
     onClick: () -> Unit = {},
     onCustomise: (() -> Unit)? = null,
@@ -195,9 +206,10 @@ fun AppCard(
     val isMonochrome = cardColors.isMonochrome
     val showOutlines = MorpheTheme.outlines
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val selectedBorderColor = MorpheTheme.colors.primary
 
     val fill = fill.resolveAccent(MorpheTheme.colors.primary)
-    val (baseColor, midColor, endColor) = cardPalette(fill, appIconColorHex, defaultCardPalette())
+    val (base, mid, end) = cardPalette(fill, appIconColorHex, defaultCardPalette())
 
     val monoCardFill = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (isDark) 0.45f else 0.70f)
     val monoBorder = if (isHovered && interactive) {
@@ -221,7 +233,13 @@ fun AppCard(
                         cornerRadius = cr,
                     )
                     drawContent()
-                    if (showOutlines) {
+                    if (selected) {
+                        drawRoundRect(
+                            color = selectedBorderColor,
+                            cornerRadius = cr,
+                            style = Stroke(width = 2.dp.toPx())
+                        )
+                    } else if (showOutlines) {
                         drawRoundRect(
                             color = monoBorder,
                             cornerRadius = cr,
@@ -235,9 +253,9 @@ fun AppCard(
                     drawRoundRect(
                         brush = userBrush ?: Brush.linearGradient(
                             colors = listOf(
-                                baseColor.over(CARD_BASE_ALPHA).shiftLightness(lift),
-                                midColor.over(CARD_MID_ALPHA).shiftLightness(lift),
-                                endColor.over(CARD_END_ALPHA).shiftLightness(lift),
+                                base.over(CARD_BASE_ALPHA).shiftLightness(lift),
+                                mid.over(CARD_MID_ALPHA).shiftLightness(lift),
+                                end.over(CARD_END_ALPHA).shiftLightness(lift),
                             ),
                             start = Offset(0f, h),
                             end = Offset(w, 0f),
@@ -247,7 +265,13 @@ fun AppCard(
 
                     drawContent()
 
-                    if (showOutlines) {
+                    if (selected) {
+                        drawRoundRect(
+                            color = selectedBorderColor,
+                            cornerRadius = cr,
+                            style = Stroke(width = 2.dp.toPx())
+                        )
+                    } else if (showOutlines) {
                         val borderBrush = if (isFlatFill) {
                             Brush.linearGradient(
                                 listOf(Color.White.copy(alpha = 0.30f), Color.White.copy(alpha = 0.30f))
@@ -256,8 +280,8 @@ fun AppCard(
                             Brush.linearGradient(
                                 colors = listOf(
                                     Color.White.copy(alpha = 0.65f),
-                                    midColor.copy(alpha = 0.30f),
-                                    endColor.copy(alpha = 0.15f),
+                                    mid.copy(alpha = 0.30f),
+                                    end.copy(alpha = 0.15f),
                                     Color.White.copy(alpha = 0.20f)
                                 ),
                                 start = Offset(0f, 0f),

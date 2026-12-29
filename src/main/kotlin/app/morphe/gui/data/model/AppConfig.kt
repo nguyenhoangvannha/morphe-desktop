@@ -7,9 +7,14 @@ package app.morphe.gui.data.model
 
 import app.morphe.gui.batch.BatchInstallPolicy
 import app.morphe.gui.batch.SavedBatchQueue
+import app.morphe.gui.helpers.DownloadHelperPrefs
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
+import app.morphe.gui.ui.theme.backgrounds.BackgroundType
+import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonNames
 
 /** Application configuration stored in config.json. */
 
@@ -19,6 +24,19 @@ val DEFAULT_PATCH_SOURCE = PatchSource(
     type = PatchSourceType.DEFAULT,
     url = "https://github.com/MorpheApp/morphe-patches",
     deletable = false
+)
+
+/** Whether the app's bigger animations run. [SYSTEM] follows the OS reduce-motion setting. */
+@Serializable
+enum class MotionPreference { SYSTEM, FULL, REDUCED }
+
+/** System notifications sent while Morphe isn't the focused window. */
+@Serializable
+data class NotificationPreferences(
+    val enabled: Boolean = true,
+    val patchingFinished: Boolean = true,
+    val installFinished: Boolean = true,
+    val playSound: Boolean = false,
 )
 
 /** Release tracking mode for a patch source. */
@@ -39,6 +57,8 @@ data class AppConfig(
     val themeStyle: String = ThemeStyle.MORPHE.name,
     val backgroundType: String = "CIRCLES",
     val enableParallax: Boolean = true,
+    val randomBackgroundInterval: String = RandomBackgroundInterval.DEFAULT.name,
+    val lastRandomBackground: String? = null,
     val customAccentColorArgb: Int? = null,
     val lastCliVersion: String? = null,
     /** Legacy single-source version pin kept for config migration. */
@@ -52,8 +72,13 @@ data class AppConfig(
     val globalCardFill: MorpheFill? = null,
     val useSharpCorners: Boolean = false,
     val useOutlines: Boolean = true,
-    val showAppIcons: Boolean = true,
+    @OptIn(ExperimentalSerializationApi::class)
+    @JsonNames("showAppIcons")
+    val downloadMissingAppIcons: Boolean = true,
+    val motionPreference: MotionPreference = MotionPreference.SYSTEM,
+    val notifications: NotificationPreferences = NotificationPreferences(),
     val showMoreAppsCard: Boolean = true,
+    val showGreetingPhrases: Boolean = true,
     val communityNoticeAcknowledged: Boolean = false,
     val homeAppSortMode: String = "RECOMMENDED",
     val preferredPatchChannel: String = "STABLE",
@@ -69,12 +94,15 @@ data class AppConfig(
     val multiSourceHintDismissed: Boolean = false,
     // Last viewed apps filter tab.
     val homeAppListFilter: String = "ALL",
+    // Group home apps catalog by primary patch source.
+    val homeGroupBySource: Boolean = false,
     /** Preferred patch source name per app package name for Simple mode. */
     val preferredPatchSourceByPackage: Map<String, String> = emptyMap(),
     /** Last chosen post-patch install policy for batch runs. */
     val batchInstallPolicy: BatchInstallPolicy = BatchInstallPolicy.SAVE_ONLY,
     /** Pending batch queue kept for later across sessions. */
     val savedBatchQueue: SavedBatchQueue? = null,
+    val downloadHelpers: DownloadHelperPrefs = DownloadHelperPrefs(),
 ) {
 
     fun getUpdateChannelPreference(): UpdateChannelPreference? {
@@ -98,6 +126,28 @@ data class AppConfig(
             ThemeStyle.valueOf(themeStyle)
         } catch (_: Exception) {
             ThemeStyle.MORPHE
+        }
+    }
+    fun getBackgroundType(): BackgroundType {
+        return try {
+            BackgroundType.valueOf(backgroundType)
+        } catch (_: Exception) {
+            BackgroundType.DEFAULT
+        }
+    }
+    fun getRandomBackgroundInterval(): RandomBackgroundInterval {
+        return try {
+            RandomBackgroundInterval.valueOf(randomBackgroundInterval)
+        } catch (_: Exception) {
+            RandomBackgroundInterval.DEFAULT
+        }
+    }
+    fun getLastRandomBackground(): BackgroundType? {
+        val raw = lastRandomBackground ?: return null
+        return try {
+            BackgroundType.valueOf(raw)
+        } catch (_: Exception) {
+            null
         }
     }
 }

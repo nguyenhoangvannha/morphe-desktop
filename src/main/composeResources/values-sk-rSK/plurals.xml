@@ -6,11 +6,17 @@
         <item quantity="many">Nepodarilo sa načítať %1$d zdrojov opráv. Používajú sa tie, ktoré sa načítali úspešne</item>
         <item quantity="other">Nepodarilo sa načítať %1$d zdrojov opráv. Používajú sa tie, ktoré sa načítali úspešne</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">Pre %1$d upravenú aplikáciu je k dispozícii aktualizácia</item>
-        <item quantity="few">Pre %1$d upravené aplikácie sú k dispozícii aktualizácie</item>
-        <item quantity="many">Pre %1$d upravených aplikácií sú k dispozícii aktualizácie</item>
-        <item quantity="other">Pre %1$d upravených aplikácií sú k dispozícii aktualizácie</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">Inštalovaná %1$d upravená aplikácia</item>
+        <item quantity="few">Inštalované %1$d upravené aplikácie</item>
+        <item quantity="many">Inštalovaných %1$d upravených aplikácií</item>
+        <item quantity="other">Inštalovaných %1$d upravených aplikácií</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokovaný zdroj záplaty bol deaktivovaný. Skontrolujte ho a odstráňte v časti Zdroje</item>
+        <item quantity="few">%1$d blokované zdroje záplaty boli deaktivované. Skontrolujte ich a odstráňte v časti Zdroje</item>
+        <item quantity="many">%1$d blokovaných zdrojov záplat bolo deaktivovaných. Skontrolujte ich a odstráňte v časti Zdroje</item>
+        <item quantity="other">%1$d blokovaných zdrojov záplaty bolo deaktivovaných. Skontrolujte ich a odstráňte v časti Zdroje</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Uložený %1$d riadok do %2$s</item>
@@ -42,6 +48,18 @@
         <item quantity="many">%1$d záplat</item>
         <item quantity="other">%1$d záplat</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d problém vyžaduje pozornosť</item>
+        <item quantity="few">%1$d problémy vyžadujú pozornosť</item>
+        <item quantity="many">%1$d problémov vyžadujú pozornosť</item>
+        <item quantity="other">%1$d problémov vyžadujú pozornosť</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d nastavenie zodpovedá výrazu "%2$s"</item>
+        <item quantity="few">%1$d nastavenia zodpovedajú výrazu "%2$s"</item>
+        <item quantity="many">%1$d nastavení zodpovedajú výrazu "%2$s"</item>
+        <item quantity="other">%1$d nastavení zodpovedajú výrazu "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d karta prepisuje toto</item>
         <item quantity="few">%1$d karty prepisujú toto</item>
@@ -60,11 +78,35 @@
         <item quantity="many">%1$d jadra</item>
         <item quantity="other">%1$d jadier</item>
     </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d varovanie</item>
+        <item quantity="few">%1$d varovania</item>
+        <item quantity="many">%1$d varovaní</item>
+        <item quantity="other">%1$d varovaní</item>
+    </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d zmena</item>
         <item quantity="few">%1$d zmeny</item>
         <item quantity="many">%1$d zmien</item>
         <item quantity="other">%1$d zmien</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">pred %1$d sekundou</item>
+        <item quantity="few">pred %1$d sekundami</item>
+        <item quantity="many">pred %1$d sekundami</item>
+        <item quantity="other">%1$d pred sekundami</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">pred %1$d minútou</item>
+        <item quantity="few">pred %1$d minútami</item>
+        <item quantity="many">pred %1$d minútami</item>
+        <item quantity="other">pred %1$d min</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">pred %1$d h</item>
+        <item quantity="few">pred %1$d h</item>
+        <item quantity="many">pred %1$d h</item>
+        <item quantity="other">pred %1$d h</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">pred %1$d dňom</item>
@@ -95,12 +137,6 @@
         <item quantity="few">%1$s (%2$d súbory)</item>
         <item quantity="many">%1$s (%2$d súborov)</item>
         <item quantity="other">%1$s (%2$d súborov)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Celkovo: %1$s (%2$d súbor)</item>
-        <item quantity="few">Celkovo: %1$s (%2$d súbory)</item>
-        <item quantity="many">Celkovo: %1$s (%2$d súborov)</item>
-        <item quantity="other">Celkovo: %1$s (%2$d súborov)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d vydanie novšie ako</item>
@@ -149,6 +185,37 @@
         <item quantity="few">Vybrané: %1$d</item>
         <item quantity="many">Vybrané: %1$d</item>
         <item quantity="other">Vybrané: %1$d</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d zariadenie</item>
+        <item quantity="few">%1$d zariadenia</item>
+        <item quantity="many">%1$d zariadení</item>
+        <item quantity="other">%1$d zariadení</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s je **na %2$d z %3$d zariadenia.**</item>
+        <item quantity="few">%1$s je **na %2$d z %3$d zariadení.**</item>
+        <item quantity="many">%1$s je **na %2$d z %3$d zariadení.**</item>
+        <item quantity="other">%1$s je **na %2$d z %3$d zariadení.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Pripravené na inštaláciu do vášho zariadenia</item>
+        <item quantity="few">Pripravené na inštaláciu do vašich zariadení</item>
+        <item quantity="many">Pripravené na inštaláciu do vašich zariadení</item>
+        <item quantity="other">Pripravené na inštaláciu do vašich zariadení</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Pripravené na inštaláciu do vášho zariadenia. %1$s na %2$s bude aktualizované na mieste a zachová dáta aplikácie</item>
+        <item quantity="few">Pripravené na inštaláciu do vašich zariadení. %1$s na %2$s bude aktualizované na mieste a zachová dáta aplikácie</item>
+        <item quantity="many">Pripravené na inštaláciu do vašich zariadení. %1$s na %2$s bude aktualizované na mieste a zachová dáta aplikácie</item>
+        <item quantity="other">Pripravené na inštaláciu do vašich zariadení. %1$s na %2$s bude aktualizované na mieste a zachová dáta aplikácie</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Inštaluje sa do %1$s. Nechajte zariadenie pripojené</item>
+        <item quantity="few">Inštaluje sa do %1$s. Nechajte zariadenia pripojené</item>
+        <item quantity="many">Inštaluje sa do %1$s. Udržujte zariadenia pripojené</item>
+        <item quantity="other">Inštaluje sa do %1$s. Udržujte zariadenia pripojené</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

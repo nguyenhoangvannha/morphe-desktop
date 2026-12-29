@@ -6,7 +6,10 @@
 package app.morphe.gui.batch
 
 import app.morphe.engine.model.PatchedAppRecord
+import app.morphe.engine.model.SupportedApp
 import app.morphe.engine.model.VersionStatus
+import app.morphe.gui.helpers.ApkDownloadStage
+import app.morphe.gui.ui.screens.patching.PatchRunReport
 import app.morphe.gui.ui.screens.patching.PatchingUiState
 import app.morphe.patcher.patch.FormFactor
 import java.io.File
@@ -33,9 +36,7 @@ data class SavedBatchQueue(
     val targets: List<BatchTarget>,
     val excluded: Set<String> = emptySet(),
     val policy: BatchInstallPolicy = BatchInstallPolicy.SAVE_ONLY,
-) {
-    val queued: List<BatchTarget> get() = targets.filter { it.id !in excluded }
-}
+)
 
 /** Where the unpatched local APK/bundle for a queued app comes from. */
 sealed interface BatchApkSource {
@@ -149,6 +150,9 @@ data class BatchPatchItem(
     val versionStatus: VersionStatus = VersionStatus.UNKNOWN,
     val newerVersion: String? = null,
     val downloadUrl: String? = null,
+    val supportedApp: SupportedApp? = null,
+    /** Stage of the download helper getting the APK, null if none was asked or it delivered. */
+    val helperFetch: ApkDownloadStage? = null,
     val forceVersionMismatch: Boolean = false,
     val state: BatchItemState = BatchItemState.NEEDS_APK,
     val restoreState: BatchItemState? = null,
@@ -160,12 +164,15 @@ data class BatchPatchItem(
     val historyRecord: PatchedAppRecord? = null,
     val installOutcome: BatchInstallOutcome? = null,
     val installMessage: String? = null,
+    val report: PatchRunReport? = null,
 ) {
     val id: String get() = target.id
     val packageName: String get() = target.packageName
     val version: String? get() = source?.version
     val patchCount: Int get() = enabledPatchNames.size
     val experimentalVersion: Boolean get() = versionStatus == VersionStatus.EXPERIMENTAL
+
+    val isFetching: Boolean get() = helperFetch?.isRunning == true
 
     val activeBundles: List<BatchBundleRef>
         get() = bundles.filter { selectedByBundle[it.sourceName]?.isNotEmpty() == true }
@@ -179,6 +186,10 @@ data class BatchPatchItem(
     fun excluded(): BatchPatchItem = copy(state = BatchItemState.EXCLUDED, restoreState = state)
 
     fun included(): BatchPatchItem = copy(state = restoreState ?: BatchItemState.READY, restoreState = null)
+
+    /** Takes over the helper download that is still running for [previous], the same app before it was resolved again. */
+    fun keepingFetchOf(previous: BatchPatchItem?): BatchPatchItem =
+        if (previous?.isFetching == true) copy(helperFetch = previous.helperFetch) else this
 }
 
 data class BatchRunState(
@@ -213,7 +224,9 @@ data class BatchRunState(
     val hasOutcome: Boolean get() = phase == BatchPhase.FINISHED && (succeeded > 0 || failed > 0)
     val wasStopped: Boolean get() = items.any { it.state == BatchItemState.CANCELLED }
     val patchedItems: List<BatchPatchItem>
-        get() = items.filter { it.state == BatchItemState.SUCCEEDED && !it.outputApkPath.isNullOrBlank() }
+        get() = items.filter { (val state, val outputApkPath) ->
+            state == BatchItemState.SUCCEEDED && !outputApkPath.isNullOrBlank()
+        }
     val uninstalledPatchedItems: List<BatchPatchItem>
         get() = patchedItems.filter { it.installOutcome != BatchInstallOutcome.INSTALLED }
     val isPending: Boolean get() = phase == BatchPhase.PLANNING || phase == BatchPhase.PREFLIGHT

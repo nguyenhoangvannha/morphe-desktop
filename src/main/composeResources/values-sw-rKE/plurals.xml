@@ -4,9 +4,13 @@
         <item quantity="one">Chanzo %1$d cha patch kimeshindwa kupakiwa. Tunatumia vile vilivyopakiwa kikamilifu</item>
         <item quantity="other">Vyanzo %1$d vya patch vimeshindwa kupakiwa. Tunatumia vile vilivyopakiwa kikamilifu</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">App %1$d iliyopatchwa ina sasisho linalopatikana</item>
-        <item quantity="other">App %1$d zilizopatchwa zina sasisho linalopatikana</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">programu %1$d iliyorekebishwa imesakinishwa</item>
+        <item quantity="other">programu %1$d zilizorekebishwa zimesakinishwa</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d chanzo cha patch kilichozuiwa kimezimwa. Kikague na ukiondoe kwenye Vyanzo</item>
+        <item quantity="other">Vyanzo %1$d vya patch vilivyozuiwa vimezimwa. Vikague na uviondoe kwenye Vyanzo</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Mstari %1$d umehifadhiwa kwenye %2$s</item>
@@ -28,6 +32,14 @@
         <item quantity="one">patch %1$d</item>
         <item quantity="other">patches %1$d</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">Suala %1$d linahitaji uangalizi</item>
+        <item quantity="other">Masuala %1$d yanahitaji uangalizi</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">Mpangilio %1$d unaoendana na "%2$s"</item>
+        <item quantity="other">Mipangilio %1$d inayoendana na "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">kadi %1$d inazidi hii</item>
         <item quantity="other">kadi %1$d zinazidi hii</item>
@@ -40,9 +52,25 @@
         <item quantity="one">core %1$d</item>
         <item quantity="other">core %1$d</item>
     </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">Onyo %1$d</item>
+        <item quantity="other">Onyo %1$d</item>
+    </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">mabadiliko %1$d</item>
         <item quantity="other">mabadiliko %1$d</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">sekunde %1$d iliyopita</item>
+        <item quantity="other">sekunde %1$d zilizopita</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">dakika %1$d iliyopita</item>
+        <item quantity="other">dakika %1$d zilizopita</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">saa %1$d iliyopita</item>
+        <item quantity="other">saa %1$d zilizopita</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">siku %1$d iliyopita</item>
@@ -63,10 +91,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (faili %2$d)</item>
         <item quantity="other">%1$s (faili %2$d)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Jumla: %1$s (faili %2$d)</item>
-        <item quantity="other">Jumla: %1$s (faili %2$d)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">toleo %1$d jipya kuliko</item>
@@ -99,6 +123,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d imechaguliwa</item>
         <item quantity="other">%1$d zimechaguliwa</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">kifaa %1$d</item>
+        <item quantity="other">vifaa %1$d</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s iko **kwenye kifaa %2$d kati ya %3$d.**</item>
+        <item quantity="other">%1$s iko **kwenye vifaa %2$d kati ya %3$d.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Tayari kusakinishwa kwenye kifaa chako</item>
+        <item quantity="other">Tayari kusakinishwa kwenye vifaa vyako</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Tayari kusakinishwa kwenye kifaa chako. %1$s kwenye %2$s itasasishwa na kuhifadhi data ya programu</item>
+        <item quantity="other">Tayari kusakinishwa kwenye vifaa vyako. %1$s kwenye %2$s itasasishwa na kuhifadhi data ya programu</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Inasakinisha kwenye %1$s. Weka kifaa kikiwa kimeunganishwa</item>
+        <item quantity="other">Inasakinisha kwenye %1$s. Weka vifaa vikiwa vimeunganishwa</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

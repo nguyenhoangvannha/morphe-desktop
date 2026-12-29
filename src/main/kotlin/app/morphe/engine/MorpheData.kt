@@ -47,8 +47,17 @@ object MorpheData {
     /** Directory for the kept original APKs of patched apps, see [OriginalApkStore]. */
     val originalApksDir: File get() = File(root, "original-apks")
 
+    /** Directory for the original APKs fetched by download helpers. */
+    val downloadedApksDir: File get() = File(root, "downloaded-apks")
+
+    /** Directory for the scratch folders of running download helper requests. */
+    val helperRequestsDir: File get() = File(root, "helper-requests")
+
     /** Configuration file path. */
     val configFile: File get() = File(root, "config.json")
+
+    /** Cached JSON payload of the remote source blocklist so offline launches still enforce it. */
+    val blockedSourcesCacheFile: File get() = File(root, "blocked-sources.json")
 
     /** Default signing keystore file. */
     val defaultKeystoreFile: File get() = File(root, "morphe.keystore")
@@ -69,7 +78,7 @@ object MorpheData {
             override.mkdirs()
             return Resolution(root = override, bundleRoot = null)
         }
-        val (jarAdjacent, fallbackReason) = tryJarAdjacent()
+        val [jarAdjacent, fallbackReason] = tryJarAdjacent()
         if (jarAdjacent != null) {
             Logger.info("Morphe data root: ${jarAdjacent.absolutePath} (JAR-adjacent)")
             jarAdjacent.mkdirs()

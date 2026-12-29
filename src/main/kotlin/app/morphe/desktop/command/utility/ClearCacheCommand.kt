@@ -56,6 +56,12 @@ internal object ClearCacheCommand : Callable<Int> {
     )
     private var appIconsOnly: Boolean = false
 
+    @Option(
+        names = ["--downloaded-apks"],
+        description = ["Target only original APKs fetched by download helpers."],
+    )
+    private var downloadedApksOnly: Boolean = false
+
     override fun call(): Int {
         val categories = buildList {
             if (patchesOnly) add(CacheManager.Category.PATCHES)
@@ -63,25 +69,27 @@ internal object ClearCacheCommand : Callable<Int> {
             if (tempOnly) add(CacheManager.Category.TEMP)
             if (avatarsOnly) add(CacheManager.Category.AVATARS)
             if (appIconsOnly) add(CacheManager.Category.APP_ICONS)
+            if (downloadedApksOnly) add(CacheManager.Category.DOWNLOADED_APKS)
         }.ifEmpty { CacheManager.Category.entries }
 
         if (info) {
             var totalBytes = 0L
             var totalFiles = 0
+            val labelWidth = maxOf("Total".length, categories.maxOf { it.label.length })
 
             Logger.info(
                 buildString {
                     appendLine("Cache status:")
                     categories.forEach { category ->
-                        val stats = CacheManager.getDirectoryStats(category.dir)
-                        totalBytes += stats.bytes
-                        totalFiles += stats.fileCount
+                        (val bytes, val fileCount) = CacheManager.getDirectoryStats(category.dir)
+                        totalBytes += bytes
+                        totalFiles += fileCount
                         appendLine(
-                            "  ${category.label.padEnd(9)} ${formatFileSize(stats.bytes).padStart(9)}" +
-                                "  (${stats.fileCount} file${if (stats.fileCount == 1) "" else "s"})"
+                            "  ${category.label.padEnd(labelWidth)} ${formatFileSize(bytes).padStart(9)}" +
+                                "  ($fileCount file${if (fileCount == 1) "" else "s"})"
                         )
                     }
-                    append("  ${"Total".padEnd(9)} ${formatFileSize(totalBytes).padStart(9)}  ($totalFiles file${if (totalFiles == 1) "" else "s"})")
+                    append("  ${"Total".padEnd(labelWidth)} ${formatFileSize(totalBytes).padStart(9)}  ($totalFiles file${if (totalFiles == 1) "" else "s"})")
                 }
             )
             return EXIT_CODE_SUCCESS

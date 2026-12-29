@@ -4,9 +4,13 @@
         <item quantity="one">Non è stato possibile caricare %1$d fonte di patch. Utilizzo quelle caricate correttamente</item>
         <item quantity="other">Non è stato possibile caricare %1$d fonti di patch. Utilizzo quelle caricate correttamente</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d applicazione modificata ha un aggiornamento disponibile</item>
-        <item quantity="other">%1$d applicazioni modificate hanno aggiornamenti disponibili</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d app patchata installata</item>
+        <item quantity="other">%1$d app patchate installate</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d sorgente patch bloccata è stata disabilitata. Revisionala e rimuovila in Sorgenti</item>
+        <item quantity="other">%1$d sorgenti patch bloccate sono state disabilitate. Revisionale e rimuovile in Sorgenti</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Salvata %1$d riga in %2$s</item>
@@ -28,6 +32,14 @@
         <item quantity="one">%1$d modifica</item>
         <item quantity="other">%1$d modifiche</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d problema richiede attenzione</item>
+        <item quantity="other">%1$d problemi richiedono attenzione</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d impostazione corrisponde a "%2$s"</item>
+        <item quantity="other">%1$d impostazioni corrispondono a "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d scheda ha la precedenza su questa impostazione</item>
         <item quantity="other">%1$d schede hanno la precedenza su questa impostazione</item>
@@ -40,9 +52,25 @@
         <item quantity="one">%1$d nucleo</item>
         <item quantity="other">%1$d nuclei</item>
     </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d avviso</item>
+        <item quantity="other">%1$d avvisi</item>
+    </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d modifica</item>
         <item quantity="other">%1$d modifiche</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d sec fa</item>
+        <item quantity="other">%1$d sec fa</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d min fa</item>
+        <item quantity="other">%1$d min fa</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$do fa</item>
+        <item quantity="other">%1$do fa</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d giorno fa</item>
@@ -63,10 +91,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d file)</item>
         <item quantity="other">%1$s (%2$d file)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Totale: %1$s (%2$d file)</item>
-        <item quantity="other">Totale: %1$s (%2$d file)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d release più recente di</item>
@@ -99,6 +123,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d selezionata</item>
         <item quantity="other">%1$d selezionate</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d dispositivo</item>
+        <item quantity="other">%1$d dispositivi</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s è **sul dispositivo %2$d di %3$d.**</item>
+        <item quantity="other">%1$s è **sul dispositivo %2$d di %3$d.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Pronto per l'installazione sul tuo dispositivo</item>
+        <item quantity="other">Pronto per l'installazione sui tuoi dispositivi</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Pronto per l'installazione sul tuo dispositivo. %1$s su %2$s verrà aggiornato e manterrà i dati dell'app</item>
+        <item quantity="other">Pronto per l'installazione sui tuoi dispositivi. %1$s su %2$s verrà aggiornato e manterrà i dati dell'app</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Installazione su %1$s. Mantieni il dispositivo connesso</item>
+        <item quantity="other">Installazione su %1$s. Mantieni i dispositivi connessi</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

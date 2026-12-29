@@ -14,12 +14,16 @@ import app.morphe.engine.util.normalizeVersion
 import app.morphe.patcher.patch.PatchBundleManifest
 import io.ktor.client.HttpClient
 import java.io.File
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Resolves local and remote patch sources into on-disk `.mpp` files. */
 object PatchResolver {
+
+    private val cliBlocklistRepository: BlocklistRepository by lazy { BlocklistRepository(sharedHttpClient) }
 
     enum class Channel { STABLE, PRERELEASE, LOCAL, UNKNOWN }
 
@@ -184,9 +188,19 @@ object PatchResolver {
         patchFiles: Iterable<File>,
         prerelease: Boolean,
         httpClient: HttpClient = sharedHttpClient,
+        blocklistRepository: BlocklistRepository? = null,
     ): Set<File> = runBlocking {
-        patchFiles.map { entry ->
-            resolveSingleCliEntry(entry, prerelease, httpClient)
+        val entries = patchFiles.toList()
+        val blocklist = if (entries.any { !it.exists() }) {
+            (blocklistRepository ?: if (httpClient === sharedHttpClient) cliBlocklistRepository else BlocklistRepository(httpClient)).also { repo ->
+                repo.loadFromCache()
+                withTimeoutOrNull(5.seconds) { repo.refresh() }
+            }
+        } else {
+            null
+        }
+        entries.map { entry ->
+            resolveSingleCliEntry(entry, prerelease, httpClient, blocklist)
         }.toCollection(LinkedHashSet())
     }
 
@@ -194,12 +208,13 @@ object PatchResolver {
         entry: File,
         prerelease: Boolean,
         httpClient: HttpClient,
+        blocklist: BlocklistRepository?,
     ): File {
         if (entry.exists()) {
             if (entry.isDirectory) {
-                val res = resolveLocal(entry.path)
-                val file = res.patchFile
-                    ?: throw IllegalArgumentException(res.error?.message ?: "No .mpp file found in ${entry.path}")
+                (val patchFile, val error) = resolveLocal(entry.path)
+                val file = patchFile
+                    ?: throw IllegalArgumentException(error?.message ?: "No .mpp file found in ${entry.path}")
                 Logger.info("Resolved local directory ${entry.path} to ${file.absolutePath}")
                 return file
             }
@@ -210,26 +225,41 @@ object PatchResolver {
         val parsed = RemotePatchSourceFactory.parse(rawInput)
             ?: throw IllegalArgumentException("Unrecognized patch source or missing file: $rawInput")
 
+        val isDefaultRepo = parsed.provider == PatchProvider.GITHUB &&
+            parsed.repoPath.equals(RemotePatchSourceFactory.DEFAULT_REPO_PATH, ignoreCase = true)
+        if (!isDefaultRepo) {
+            val blocked = blocklist?.entryForUrl(parsed.canonicalUrl)
+            if (blocked != null) {
+                val reason = blocked.reason?.trim()?.takeIf { it.isNotEmpty() }
+                val message = if (reason != null) {
+                    "Patch source '${parsed.repoPath}' is blocked: $reason"
+                } else {
+                    "Patch source '${parsed.repoPath}' is blocked"
+                }
+                throw IllegalArgumentException(message)
+            }
+        }
+
         val source = parsed.instantiate(httpClient)
         val repo = PatchRepository(source)
-        val res = resolveRemote(
+        (val patchFile, val resolvedVersion, val isOffline, val error) = resolveRemote(
             repo = repo,
             usePreRelease = prerelease || parsed.defaultPreRelease,
             pinnedTag = parsed.pinnedTag,
             strictPin = parsed.pinnedTag != null,
         )
 
-        val resolvedFile = res.patchFile
+        val resolvedFile = patchFile
             ?: throw IllegalArgumentException(
-                res.error?.message ?: "Failed to resolve patches from ${parsed.canonicalUrl}"
+                error?.message ?: "Failed to resolve patches from ${parsed.canonicalUrl}"
             )
 
-        if (res.isOffline) {
+        if (isOffline) {
             Logger.warn(
-                "Offline or rate-limited, using cached patch file at ${resolvedFile.absolutePath} (${res.resolvedVersion ?: resolvedFile.name})"
+                "Offline or rate-limited, using cached patch file at ${resolvedFile.absolutePath} (${resolvedVersion ?: resolvedFile.name})"
             )
         } else {
-            Logger.info("Resolved patches (${res.resolvedVersion ?: resolvedFile.name}) at ${resolvedFile.absolutePath}")
+            Logger.info("Resolved patches (${resolvedVersion ?: resolvedFile.name}) at ${resolvedFile.absolutePath}")
         }
         return resolvedFile
     }

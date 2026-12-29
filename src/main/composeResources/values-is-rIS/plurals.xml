@@ -4,9 +4,13 @@
         <item quantity="one">Tókst ekki að hlaða %1$d plásturuppsprettu. Nota þær sem tókst að hlaða</item>
         <item quantity="other">Hlaðjun á %1$d plásturuppsprettum mistókst. Nota þær sem tókst að hlaða</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d plástrað forrit er með uppfærslu í boði</item>
-        <item quantity="other">%1$d plástuð forrit eru með uppfærslur í boði</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d lagað forrit uppsett</item>
+        <item quantity="other">%1$d lögð forrit uppsett</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokkuð upprunaforrit fyrir púðga var slökkuð. Endurskoðaðu og fjarlægðu það undir Uppruna</item>
+        <item quantity="other">%1$d blokkuð upprunaforrit fyrir púðga voru slökkuð. Endurskoðaðu og fjarlægðu þau undir Uppruna</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Vistaði %1$d línu í %2$s</item>
@@ -28,6 +32,14 @@
         <item quantity="one">%1$d plástur</item>
         <item quantity="other">%1$d plástrar</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d mál þarf athygli</item>
+        <item quantity="other">%1$d mál þurfa athygli</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d stilling vistar "%2$s"</item>
+        <item quantity="other">%1$d stillingar vistar "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d kort yfirskrifar þetta</item>
         <item quantity="other">%1$d kort yfirskrifa þetta</item>
@@ -40,9 +52,25 @@
         <item quantity="one">%1$d kjarni</item>
         <item quantity="other">%1$d kjarnar</item>
     </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d viðvörun</item>
+        <item quantity="other">%1$d viðvaranir</item>
+    </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d breyting</item>
         <item quantity="other">%1$d breytingar</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">fyir %1$d sekúndu</item>
+        <item quantity="other">fyir %1$d sekúndur</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">fyir %1$d mínutu</item>
+        <item quantity="other">fyir %1$d mínútur</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">fyir %1$d klúkku</item>
+        <item quantity="other">fyir %1$d klúkkur</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">fyrir %1$d degi</item>
@@ -63,10 +91,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d skjal)</item>
         <item quantity="other">%1$s (%2$d skjöl)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Samtals: %1$s (%2$d skjal)</item>
-        <item quantity="other">Samtals: %1$s (%2$d skjöl)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d útgáfa nýrri en</item>
@@ -99,6 +123,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d valin</item>
         <item quantity="other">%1$d valin</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d tæki</item>
+        <item quantity="other">%1$d tæki</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s er **á %2$d af %3$d tæki.**</item>
+        <item quantity="other">%1$s er **á %2$d af %3$d tækjum.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Tilbúið til að uppsetja á tækið þitt</item>
+        <item quantity="other">Tilbúið til að uppsetja á tækin þín</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Tilbúið til að uppsetja á tækið þitt. %1$s á %2$s verður uppfært og geymir gögn forritsins</item>
+        <item quantity="other">Tilbúið til að uppsetja á tækin þín. %1$s á %2$s verður uppfært og geymir gögn forritsins</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Uppsetning á %1$s. Haltu tækinu tengdu</item>
+        <item quantity="other">Uppsetning á %1$s. Haltu tækin tengdum</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

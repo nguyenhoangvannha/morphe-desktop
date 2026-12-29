@@ -9,7 +9,9 @@ import app.morphe.engine.OriginalApkStore
 import app.morphe.engine.PatchedAppStore
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.network.createHttpClient
+import app.morphe.engine.network.defaultHttpJson
 import app.morphe.engine.options.PatchPreferencesRepository
+import app.morphe.engine.patches.BlocklistRepository
 import app.morphe.engine.util.AdbManager
 import app.morphe.engine.util.KeystoreService
 import app.morphe.engine.util.Logger
@@ -20,30 +22,25 @@ import app.morphe.gui.data.repository.ChangelogRepository
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.LanguageRepository
 import app.morphe.gui.data.repository.PatchSourceCatalogRepository
+import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.PeopleRepository
 import app.morphe.gui.data.repository.SeenPatchesRepository
-import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.UpdateCheckRepository
+import app.morphe.gui.helpers.ApkDownloadCoordinator
+import app.morphe.gui.helpers.DownloadHelperRepository
 import app.morphe.gui.ui.screens.home.HomeViewModel
 import app.morphe.gui.ui.screens.patches.PatchSelectionViewModel
 import app.morphe.gui.ui.screens.patches.PatchesViewModel
 import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.screens.patching.PatchingViewModel
-import kotlinx.serialization.json.Json
+import app.morphe.gui.ui.screens.result.ResultViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
-/** Dependency injection module bindings. */
-val appModule = module {
+/** Eagerly creates singletons on `startKoin` so they are initialized before the UI thread composes. */
+val appModule = module(createdAtStart = true) {
 
-    single {
-        Json {
-            prettyPrint = true
-            ignoreUnknownKeys = true
-            encodeDefaults = true
-            isLenient = true
-        }
-    }
+    single { defaultHttpJson }
 
     single {
         createHttpClient(json = get()) { message ->
@@ -57,7 +54,8 @@ val appModule = module {
     single { LanguageRepository() }
     single { PatchPreferencesRepository() }
     single { SeenPatchesRepository() }
-    single { PatchSourceManager(get(), get()) }
+    single { BlocklistRepository(get(), get()) }
+    single { PatchSourceManager(get(), get(), get()) }
     single { UpdateCheckRepository(get()) }
     single { AppUpdateManager(get()) }
     single { ChangelogRepository(get()) }
@@ -68,10 +66,12 @@ val appModule = module {
     single { AdbManager() }
     single { PatchingSessionTracker() }
     single { BatchPlanResolver(get(), get(), get(), get(), get(), get(), get()) }
-    single { BatchPatchCoordinator(get(), get(), get(), get(), get(), get(), get()) }
+    single { DownloadHelperRepository(get()) }
+    single { ApkDownloadCoordinator() }
+    single { BatchPatchCoordinator(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
 
     viewModel {
-        HomeViewModel(get(), get(), get(), get(), get(), batchPatchCoordinator = get())
+        HomeViewModel(get(), get(), get(), get(), get(), batchPatchCoordinator = get(), apkDownloads = get())
     }
     viewModel {
         val psm = get<PatchSourceManager>()
@@ -100,9 +100,10 @@ val appModule = module {
             params.get(),
             params.get(),
             params.get(),
-            sourceIdsByName = enabledSources.associate { it.name to it.id },
+            sourceIdsByName = enabledSources.associate { (val name, val id) -> name to id },
             enabledSources = enabledSources,
             initialUseMount = params.get(),
+            isBatchEdit = params.get(),
         )
     }
     viewModel { params ->
@@ -110,6 +111,18 @@ val appModule = module {
             params.get(),
             get(),
             sessionTracker = get(),
+        )
+    }
+    viewModel { params ->
+        ResultViewModel(
+            outputPath = params[0],
+            isMount = params[1],
+            patchDuration = params[2],
+            adbEnabled = params[3],
+            adbManager = get(),
+            engineConfigRepository = get(),
+            sessionTracker = get(),
+            patchedAppStore = get(),
         )
     }
 }

@@ -67,7 +67,7 @@ The GUI is far more user-friendly and straightforward than the CLI. On your firs
 > [!NOTE]
 > **First launch only.** Morphe ships as a single small jar. The command-line tool runs on its own, but the GUI needs a couple of platform-specific components (the Skiko renderer and JNA) that aren't bundled, so the download stays small. The **first** time you open the GUI, Morphe fetches the right components for your operating system into `morphe-data/libs/` and shows a brief setup window before the home screen appears. This happens only once. Later launches reuse the cached files and need no internet connection.
 
-2. Drag and drop your `.apk` (or `.apkm` / `.xapk` / `.apks` bundle) into the window. Once it's analyzed, select your preferred patch source from the dropdown if multiple sources support the app, then click **Patch** to begin:
+2. Drag and drop your `.apk` (or `.apkm` / `.xapk` / `.apks` bundle) anywhere on the window. Once it's analyzed, it appears in the right-hand **Staged APK** inspector — select your preferred patch source from the dropdown if multiple sources support the app, then click **Patch** to begin:
 
 ![Morphe GUI App Selected](docs/images/main_readme/app_selected.png)
 
@@ -79,11 +79,11 @@ The GUI is far more user-friendly and straightforward than the CLI. On your firs
 > If you run into any issues or errors, head over to the [documentation](/docs/documentation.md).
 
 
-4. When it finishes you'll land on the result screen. Copy the patched APK to your device and install it, or with ADB enabled, install it straight from Morphe.
+4. When it finishes you'll land on the result screen. Open the output folder (or copy the path) to transfer the patched APK to your device, or with ADB enabled, install it directly and open it on your device — and inspect the **Patching report** anytime if needed.
 
 ![Morphe GUI Result](docs/images/main_readme/success.png)
 
-Bravo! That's your first successful patch! When you're ready for granular control (selecting individual patches and editing patch options), switch on **Expert mode** in Settings. You can also manage patch sources anytime using the **Sources** tab in the top navigation bar, or queue multiple apps at once with [Batch patching](docs/documentation.md#gui-batch) (using **Select** or dropping multiple APKs). See the [documentation](docs/documentation.md).
+Bravo! That's your first successful patch! When you're ready for granular control (selecting individual patches and editing patch options), switch on **Expert mode** under **Settings → Advanced → Patching**. You can also manage patch sources anytime using the **Sources** tab in the top navigation bar, or queue multiple apps at once with [Batch patching](docs/documentation.md#gui-batch) (using **Select** or dropping multiple APKs). See the [documentation](docs/documentation.md).
 
 
 #### CLI

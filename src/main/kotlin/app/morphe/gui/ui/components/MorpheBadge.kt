@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -172,11 +173,11 @@ fun MorpheBadge(
     strikethrough: Boolean = false,
     onGradient: Boolean = false,
 ) {
-    val typography = MorpheTheme.typography
+    (val codeSmall, val titleSmall, val labelSmall) = MorpheTheme.typography
     val baseStyle = when {
-        isCode -> typography.codeSmall
-        size == MorpheBadgeSize.LARGE -> typography.titleSmall.copy(fontWeight = FontWeight.Bold, fontSize = 16.sp)
-        else -> typography.labelSmall
+        isCode -> codeSmall
+        size == MorpheBadgeSize.LARGE -> titleSmall.copy(fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        else -> labelSmall
     }
     val textStyle = if (strikethrough) baseStyle.copy(textDecoration = TextDecoration.LineThrough) else baseStyle
 
@@ -198,6 +199,13 @@ fun MorpheBadge(
                 modifier = Modifier.size(MorpheTheme.dimens.iconSmall),
             )
         }
-        Text(text = text, style = textStyle, color = LocalContentColor.current)
+        Text(
+            text = text,
+            style = textStyle,
+            color = LocalContentColor.current,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }

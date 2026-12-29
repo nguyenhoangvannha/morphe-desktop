@@ -4,9 +4,13 @@
         <item quantity="one">Nabigong mag-load ang %1$d na pinagmulan ng patch. Ginagamit ang mga pinagmulang matagumpay na nag-load</item>
         <item quantity="other">Nabigong mag-load ang %1$d na mga pinagmulan ng patch. Ginagamit ang mga pinagmulang matagumpay na nag-load</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">May available na update ang %1$d na naka-patch na app</item>
-        <item quantity="other">May available na mga update ang %1$d na naka-patch na mga app</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d patched app na na-install</item>
+        <item quantity="other">%1$d patched app na na-install</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d na blocked patch source ang na-disable. Suriin at tanggalin ito sa Sources</item>
+        <item quantity="other">%1$d na blocked patch sources ang na-disable. Suriin at tanggalin ang mga ito sa Sources</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Na-save ang %1$d na linya sa %2$s</item>
@@ -28,6 +32,14 @@
         <item quantity="one">%1$d na-patch</item>
         <item quantity="other">%1$d mga na-patch</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d na isyu ang nangangailangan ng atensyon</item>
+        <item quantity="other">%1$d na isyu ang nangangailangan ng atensyon</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d na setting ang tumutugma sa "%2$s"</item>
+        <item quantity="other">%1$d na setting ang tumutugma sa "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d na card ang nag-o-override dito</item>
         <item quantity="other">%1$d na card ang nag-o-override dito</item>
@@ -40,9 +52,25 @@
         <item quantity="one">%1$d na core</item>
         <item quantity="other">%1$d na core</item>
     </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d na babala</item>
+        <item quantity="other">%1$d na babala</item>
+    </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d na pagbabago</item>
         <item quantity="other">%1$d na pagbabago</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d seg na nakalipas</item>
+        <item quantity="other">%1$d seg na nakalipas</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d min na nakalipas</item>
+        <item quantity="other">%1$d min na nakalipas</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d oras na nakalipas</item>
+        <item quantity="other">%1$d oras na nakalipas</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$da na nakalipas</item>
@@ -63,10 +91,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d na file)</item>
         <item quantity="other">%1$s (%2$d na mga file)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Kabuuan: %1$s (%2$d na file)</item>
-        <item quantity="other">Kabuuan: %1$s (%2$d na mga file)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d na release na mas bago kaysa sa</item>
@@ -99,6 +123,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d napili</item>
         <item quantity="other">%1$d napili</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d na device</item>
+        <item quantity="other">%1$d na mga device</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">Ang %1$s ay **nasa %2$d ng %3$d na device.**</item>
+        <item quantity="other">Ang %1$s ay **nasa %2$d ng %3$d na mga device.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Handa nang i-install sa iyong device</item>
+        <item quantity="other">Handa nang i-install sa iyong mga device</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Handa nang i-install sa iyong device. Ang %1$s sa %2$s ay ia-update at mapapanatili ang app data</item>
+        <item quantity="other">Handa nang i-install sa iyong mga device. Ang %1$s sa %2$s ay ia-update at mapapanatili ang app data</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Inii-install sa %1$s. Panatilihing nakakonekta ang device</item>
+        <item quantity="other">Inii-install sa %1$s. Panatilihing nakakonekta ang mga device</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

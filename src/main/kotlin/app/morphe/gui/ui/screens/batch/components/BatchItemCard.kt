@@ -30,6 +30,8 @@ import app.morphe.gui.batch.BatchInstallOutcome
 import app.morphe.gui.batch.BatchItemState
 import app.morphe.gui.batch.BatchPatchItem
 import app.morphe.gui.batch.BatchPhase
+import app.morphe.gui.helpers.ApkDownloadProblem
+import app.morphe.gui.helpers.ApkDownloadStage
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.MorpheAppAvatar
 import app.morphe.gui.ui.components.MorpheAvatarSize
@@ -39,8 +41,9 @@ import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorphePanel
-import app.morphe.gui.ui.components.parseHexColor
+import app.morphe.gui.ui.components.appAccentColor
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.screens.patching.components.PatchingReportButton
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.gui.ui.theme.panelFill
@@ -71,10 +74,11 @@ internal fun BatchItemCard(
     onInstallItem: () -> Unit,
     onOpenFolder: () -> Unit,
     onViewError: () -> Unit,
+    onViewReport: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val isExcluded = item.state == BatchItemState.EXCLUDED
-    val accentColor = parseHexColor(item.appIconColorHex, MorpheTheme.colors.primary)
+    val accentColor = appAccentColor(item.appIconColorHex)
     val iconSources = remember(
         item.outputApkPath,
         item.source?.file?.path,
@@ -214,6 +218,7 @@ internal fun BatchItemCard(
                                 icon = MorpheIcons.Download,
                                 variant = MorpheButtonVariant.OUTLINED,
                                 size = MorpheButtonSize.COMPACT,
+                                enabled = !item.isFetching,
                                 onClick = onDownloadApk,
                             )
                         }
@@ -315,6 +320,15 @@ internal fun BatchItemCard(
                             onClick = onViewError,
                         )
                     }
+
+                    item.report?.let { report ->
+                        PatchingReportButton(
+                            warningCount = report.warnings.size,
+                            onClick = onViewReport,
+                            size = MorpheButtonSize.COMPACT,
+                            fullWarningLabel = false,
+                        )
+                    }
                 }
             }
         }
@@ -381,7 +395,7 @@ private fun ItemStatusBadges(item: BatchPatchItem) {
             null -> Unit
         }
 
-        val (stateLabel, stateTone) = when (item.state) {
+        val [stateLabel, stateTone] = when (item.state) {
             BatchItemState.READY -> stringResource(Res.string.status_ready) to MorpheBadgeTone.Success
             BatchItemState.NEEDS_APK -> stringResource(Res.string.batch_patch_state_needs_apk) to MorpheBadgeTone.Warning
             BatchItemState.VERSION_MISMATCH -> stringResource(Res.string.version_status_unsupported) to MorpheBadgeTone.Warning
@@ -401,7 +415,7 @@ private fun ItemStatusBadges(item: BatchPatchItem) {
 }
 
 @Composable
-private fun buildDetailText(item: BatchPatchItem): String? = when (item.state) {
+private fun buildDetailText(item: BatchPatchItem): String? = item.helperFetch?.let { helperFetchText(it) } ?: when (item.state) {
     BatchItemState.NEEDS_APK -> {
         val wrongPkg = item.message
         if (!wrongPkg.isNullOrBlank()) {
@@ -439,5 +453,25 @@ private fun buildDetailText(item: BatchPatchItem): String? = when (item.state) {
             }
         }
         parts.takeIf { it.isNotEmpty() }?.joinToString(" · ")
+    }
+}
+
+@Composable
+private fun helperFetchText(stage: ApkDownloadStage): String = when (stage) {
+    ApkDownloadStage.Waiting -> stringResource(Res.string.batch_helper_waiting)
+    is ApkDownloadStage.Downloading -> {
+        val fraction = stage.progress?.fraction
+        if (fraction != null) {
+            stringResource(Res.string.batch_helper_downloading_percent, "${(fraction * 100).toInt()}%")
+        } else {
+            stringResource(Res.string.batch_helper_downloading)
+        }
+    }
+    ApkDownloadStage.Checking -> stringResource(Res.string.download_helper_step_checking)
+    ApkDownloadStage.CancelledInHelper -> stringResource(Res.string.batch_helper_cancelled)
+    is ApkDownloadStage.Failed -> when (val problem = stage.problem) {
+        is ApkDownloadProblem.Helper -> problem.message ?: stringResource(Res.string.batch_helper_failed)
+        is ApkDownloadProblem.WrongFile -> stringResource(Res.string.batch_helper_wrong_file)
+        ApkDownloadProblem.NotSaved -> stringResource(Res.string.download_helper_not_saved_body)
     }
 }

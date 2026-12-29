@@ -4,9 +4,13 @@
         <item quantity="one">Nem sikerült betölteni %1$d javítási forrást. A sikeresen betöltötteket használjuk</item>
         <item quantity="other">Nem sikerült betölteni %1$d javítási forrást. A sikeresen betöltötteket használjuk</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">Frissítés elérhető %1$d javított alkalmazáshoz</item>
-        <item quantity="other">Frissítések elérhetők %1$d javított alkalmazáshoz</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d módosított alkalmazás telepítve</item>
+        <item quantity="other">%1$d módosított alkalmazás telepítve</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokkolt javításforrás letiltva. Vizsgáld át és távolítsd el a Források menüpontban</item>
+        <item quantity="other">%1$d blokkolt javításforrás letiltva. Vizsgáld át és távolítsd el őket a Források menüpontban</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d sor elmentve ide: %2$s</item>
@@ -28,6 +32,14 @@
         <item quantity="one">%1$d módosítás</item>
         <item quantity="other">%1$d módosítás</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="one">%1$d problémának igénye van figyelem</item>
+        <item quantity="other">%1$d problémának igénye van figyelem</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d beállítás egyezik a "%2$s" kifejezéssel</item>
+        <item quantity="other">%1$d beállítás egyezik a "%2$s" kifejezéssel</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="one">%1$d kártya felülírja ezt</item>
         <item quantity="other">%1$d kártya felülírja ezt</item>
@@ -40,9 +52,25 @@
         <item quantity="one">%1$d mag</item>
         <item quantity="other">%1$d mag</item>
     </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%1$d figyelmeztetés</item>
+        <item quantity="other">%1$d figyelmeztetés</item>
+    </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d módosítás</item>
         <item quantity="other">%1$d módosítás</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d másodperccel ezelőtt</item>
+        <item quantity="other">%1$d másodperccel ezelőtt</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d perccel ezelőtt</item>
+        <item quantity="other">%1$d perccel ezelőtt</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d órával ezelőtt</item>
+        <item quantity="other">%1$d órával ezelőtt</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d nappal ezelőtt</item>
@@ -63,10 +91,6 @@
     <plurals name="settings_cache_category_summary">
         <item quantity="one">%1$s (%2$d fájl)</item>
         <item quantity="other">%1$s (%2$d fájl)</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="one">Összesen: %1$s (%2$d fájl)</item>
-        <item quantity="other">Összesen: %1$s (%2$d fájl)</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="one">%1$d kiadás újabb, mint</item>
@@ -99,6 +123,27 @@
     <plurals name="batch_selected_count">
         <item quantity="one">%1$d kiválasztva</item>
         <item quantity="other">%1$d kiválasztva</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="one">%1$d eszköz</item>
+        <item quantity="other">%1$d eszköz</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="one">%1$s **a(z) %2$d. eszközön van a(z) %3$d eszköz közül.**</item>
+        <item quantity="other">%1$s **a(z) %2$d. eszközön van a(z) %3$d eszköz közül.**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="one">Kész a telepítés az eszközére</item>
+        <item quantity="other">Kész a telepítés az eszközeire</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="one">Kész a telepítés az eszközére. A(z) %1$s a(z) %2$s eszközön helyben lesz frissítve, az alkalmazásadatok pedig megmaradnak</item>
+        <item quantity="other">Készen áll a készültekeire való telepítésre. A %2$s eszközön található %1$s frissítve lesz, az alkalmazásadatok pedig megmaradnak</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="one">Telepítés a %1$s eszközre. Tartsa csatlakozva a készüléket</item>
+        <item quantity="other">Telepítés a %1$s eszközökre. Tartsa csatlakozva a készülékeket</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">

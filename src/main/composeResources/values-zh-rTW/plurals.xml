@@ -3,8 +3,11 @@
     <plurals name="home_header_sources_failed">
         <item quantity="other">%1$d 個修補來源無法載入，已改用成功載入的來源</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="other">%1$d 個已修補應用程式有可用的更新</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="other">已安裝 %1$d 個已修補的應用程式</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="other">%1$d 個被封鎖的補丁來源已被停用。請在「來源」中查看並將其移除</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">已將 %1$d 行儲存至 %2$s</item>
@@ -21,6 +24,12 @@
     <plurals name="patch_selection_group_patch_count">
         <item quantity="other">%1$d 個修補程式</item>
     </plurals>
+    <plurals name="settings_problems_count">
+        <item quantity="other">%1$d 個問題需要注意</item>
+    </plurals>
+    <plurals name="settings_search_results">
+        <item quantity="other">%1$d 項設定符合 "%2$s"</item>
+    </plurals>
     <plurals name="settings_app_cards_override_count">
         <item quantity="other">%1$d 張卡片已個別自訂</item>
     </plurals>
@@ -30,8 +39,20 @@
     <plurals name="patching_graph_cpu_cores_detail">
         <item quantity="other">%1$d 個核心</item>
     </plurals>
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%1$d 個警告</item>
+    </plurals>
     <plurals name="changelog_change_count">
         <item quantity="other">%1$d 個變更</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="other">%1$d 秒前</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="other">%1$d 分鐘前</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="other">%1$d 小時前</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="other">%1$d 天前</item>
@@ -47,9 +68,6 @@
     </plurals>
     <plurals name="settings_cache_category_summary">
         <item quantity="other">%1$s（%2$d 個檔案）</item>
-    </plurals>
-    <plurals name="settings_cache_clear_all_summary">
-        <item quantity="other">總計：%1$s（%2$d 個檔案）</item>
     </plurals>
     <plurals name="versions_newer_than">
         <item quantity="other">%1$d 個發行版本晚於</item>
@@ -74,6 +92,22 @@
     </plurals>
     <plurals name="batch_selected_count">
         <item quantity="other">已選取 %1$d</item>
+    </plurals>
+    <plurals name="handoff_phones">
+        <item quantity="other">%1$d 部裝置</item>
+    </plurals>
+    <!-- Wrap the neon-highlighted status phrase in **...** -->
+    <plurals name="handoff_headline_partial">
+        <item quantity="other">%1$s **已安裝在 %3$d 部裝置中的 %2$d 部。**</item>
+    </plurals>
+    <plurals name="handoff_lede_ready">
+        <item quantity="other">準備安裝到您的裝置上</item>
+    </plurals>
+    <plurals name="handoff_lede_ready_update">
+        <item quantity="other">準備安裝到您的裝置上：%1$s 在 %2$s 上將直接更新並保留應用程式資料</item>
+    </plurals>
+    <plurals name="handoff_lede_installing">
+        <item quantity="other">正在安裝到 %1$s。請保持裝置連線</item>
     </plurals>
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
